@@ -1,0 +1,6 @@
+源码仓库历史 Note：5，Flutter 历史 Note：254；除当前项目入链迁移外，字节内容一致。
+差异：[]
+Flutter 暂存区未变：True
+旧 Note 目录：source=False，Flutter=False（空目录已清理）
+原有 dist 删除保持：True
+Flutter 原有三个 Dart 改动的 SHA-256 均保持。

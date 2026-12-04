@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {DecisionCanvasService} from '../lib/service.js';
 import {fixture,note} from './helpers.js';
 
-const source='.agents/notes/implemented/feature/2026-11-26-reference.md';
+const source='docs/notes/implemented/feature/2026-11-26-reference.md';
 async function setup(t){
   const f=await fixture(t);await f.put(source,note('初始标题'));
   const service=new DecisionCanvasService(f.ctx);t.after(()=>service.dispose());
@@ -75,7 +75,7 @@ test('打包 CLI 在无依赖目录启动页面，request 与浏览器共享引�
 
 test('复制文本包含完整项目路径，多项目同名记录不会混淆',async()=>{
   const {referenceText}=await import('../src/client/reference-text.js');
-  const records=[{title:'缓存\n约束',path:'.agents/notes/cache.md'}];
-  assert.equal(referenceText('/项目 A/',records),'请参考以下决策记录：\n- 缓存 约束\n  /项目 A/.agents/notes/cache.md');
+  const records=[{title:'缓存\n约束',path:'docs/notes/cache.md'}];
+  assert.equal(referenceText('/项目 A/',records),'请参考以下决策记录：\n- 缓存 约束\n  /项目 A/docs/notes/cache.md');
   assert.notEqual(referenceText('/项目 A',records),referenceText('/项目 B',records));
 });

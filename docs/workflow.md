@@ -18,7 +18,7 @@
 | CI/提交策略 | 待填写；默认不自动提交、推送、发布 |
 | 项目约定和规则冲突的取舍 | 待填写；用户当前要求及已有授权优先 |
 
-固定目录在 [workflow.config.json](../workflow.config.json) 中配置：Note、证据、发布记录。变更路径后同步本表、AGENTS 和相关模板链接；不要只改 JSON。
+固定目录在 [workflow.config.json](../workflow.config.json) 中配置：默认 Note 为 `docs/notes/`，原始证据为 `docs/ux-evidence/`，发布记录为 `docs/releases/`。重要决定及验证结论写在同一条 Note，证据入口只索引原始产物；无重要决定时写必要的精简证据或回复，不补 Note。变更路径后同步本表、AGENTS 和相关模板链接；不要只改 JSON。
 
 ## 技术栈示例
 
@@ -32,7 +32,7 @@
 
 风险、询问、验证和证据的边界统一采用执行手册 §4/§8/§9。文件数不决定流程重量，V 编号只作方法标签；本表仅填写项目实际命令与明确的特殊要求。
 
-上游来源与安装基线见 `.agents/workflow/installation.json`；已接入后可直接要求 AI “update 工作流”。操作与旧版迁移见[安装与升级](distribution.md)。留痕规则随项目携带，不需要 Codex 全局技能。
+上游来源与安装基线见 `.agents/workflow/installation.json`；它是安装器状态，决策正文统一在 docs。已接入后可直接要求 AI “update 工作流”。操作与旧版目录迁移见[安装与升级](distribution.md)。留痕规则集中在手册，无独立 Skill 依赖。
 
 ## 自检与发布记录
 

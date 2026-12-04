@@ -60,7 +60,10 @@ class PortableWorkflowTest(unittest.TestCase):
         self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
         self.assertIn("FAIL 0 · WARN 0", checked.stdout)
         self.assertTrue((self.target / "reference/momofish-android/docs/workflow.md.txt").is_file())
-        self.assertFalse(list((self.target / ".agents/notes").rglob("*.md")))
+        self.assertFalse(list((self.target / "docs/notes").rglob("*.md")))
+        self.assertTrue((self.target / "docs/notes").is_dir())
+        self.assertFalse((self.target / ".agents/notes").exists())
+        self.assertFalse((self.target / ".agents/skills/write-notes-like-deepseek").exists())
 
     def test_existing_agents_bytes_are_preserved_and_repeat_is_noop(self):
         original = "# 用户约定\n\n保留这条规则，末尾原本无换行"
@@ -154,7 +157,7 @@ class PortableWorkflowTest(unittest.TestCase):
 
     def test_invalid_note_class_and_implemented_proposal_fail(self):
         self.install()
-        path = self.target / ".agents/notes/implemented/refactor/2026-11-11-invalid.md"
+        path = self.target / "docs/notes/implemented/refactor/2026-11-11-invalid.md"
         path.parent.mkdir(parents=True)
         path.write_text((ROOT / "templates/note-implemented.md").read_text() + "\n## Proposal\n")
         checked = self.run_check("--commits", "0")
@@ -165,7 +168,7 @@ class PortableWorkflowTest(unittest.TestCase):
     def test_all_note_templates_match_their_lifecycle(self):
         self.install()
         for lifecycle in ["proposed", "implemented", "rejected", "archived"]:
-            path = self.target / f".agents/notes/{lifecycle}/process/2026-11-11-template.md"
+            path = self.target / f"docs/notes/{lifecycle}/process/2026-11-11-template.md"
             path.parent.mkdir(parents=True)
             text = (ROOT / f"templates/note-{lifecycle}.md").read_text().replace("Archived: YYYY-MM-DD", "Archived: 2026-11-11")
             path.write_text(text)

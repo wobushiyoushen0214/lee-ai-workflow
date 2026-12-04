@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- momofish-workflow:start -->"
@@ -23,15 +24,23 @@ FIXED_FILES = [
     "scripts/test_portable_workflow.py", "scripts/test_update_workflow.py",
     "scripts/install-workflow.py", "scripts/lee-workflow.py",
 ]
-DIRECTORIES = ["templates", ".agents/skills/write-notes-like-deepseek", "reference"]
+DIRECTORIES = ["templates", "reference"]
+# 仅用于识别旧安装基线并安全退役，不再分发。
+RETIRED_DIRECTORIES = [".agents/skills/write-notes-like-deepseek"]
 HASH = re.compile(r"^[0-9a-f]{64}$")
 
 
 def files(source=None):
     source = Path(source or ROOT).resolve()
+    package = json.loads((source / PACKAGE).read_text(encoding="utf-8"))
+    version = re.match(r"^(\d+)\.(\d+)\.(\d+)", package.get("version", ""))
+    directories = DIRECTORIES
+    # 显式回退旧包时按旧包完整分发，避免旧入口指向缺失技能。
+    if version and tuple(map(int, version.groups())) < (1, 6, 0):
+        directories = DIRECTORIES + RETIRED_DIRECTORIES
     for name in FIXED_FILES:
         yield source / name
-    for directory in DIRECTORIES:
+    for directory in directories:
         for path in sorted((source / directory).rglob("*")):
             if path.is_file() and "__pycache__" not in path.parts and path.name != ".DS_Store":
                 yield path
@@ -68,7 +77,7 @@ def managed_path(relative):
         not path.is_absolute()
         and ".." not in path.parts
         and not any(part in {".git", "__pycache__"} for part in path.parts)
-        and (relative in FIXED_FILES or any(relative.startswith(p + "/") for p in DIRECTORIES))
+        and (relative in FIXED_FILES or any(relative.startswith(p + "/") for p in DIRECTORIES + RETIRED_DIRECTORIES))
     )
 
 
@@ -238,7 +247,7 @@ def plan(target, source=None, adopt=False):
     except ValueError as exc:
         conflicts.append(str(exc))
 
-    for directory in [".agents/notes", "docs/ux-evidence", "docs/releases"]:
+    for directory in ["docs/notes", "docs/ux-evidence", "docs/releases"]:
         try:
             path = destination(target, directory)
             if path.exists() and not path.is_dir():
@@ -333,6 +342,102 @@ def atomic_write(path, content):
             temporary.unlink()
 
 
+def rewrite_note_links(text, document=None, root=None):
+    """只迁移 Markdown 入链；保留代码样例与历史文字中的旧路径。"""
+    replacements = {
+        ".agents/notes/": "docs/notes/",
+        ".agents/skills/write-notes-like-deepseek/SKILL.md": "docs/ai-workflow.md#51-方案记录规则",
+    }
+    pattern = re.compile(r"\]\([^\n)]*|^ {0,3}\[[^\]\n]+\]:[^\n]*")
+    lines, fence = [], None
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            if fence is None:
+                fence = marker.group(1)
+            elif marker.group(1)[0] == fence[0] and len(marker.group(1)) >= len(fence):
+                fence = None
+            lines.append(line)
+            continue
+        if fence:
+            lines.append(line)
+            continue
+        def replace(match):
+            value = match.group(0)
+            if not any(old in value for old in replacements):
+                return value
+            # 外部 URL 不是项目文件路径。
+            if re.match(r"(?:\]\(| {0,3}\[[^\]]+\]:)\s*<?(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)", value):
+                return value
+            if document is not None and root is not None:
+                raw = value[2:] if value.startswith("](") else value.split("]:", 1)[1]
+                raw = raw.lstrip()
+                target_path = raw[1:].split(">", 1)[0] if raw.startswith("<") else raw.split()[0]
+                resolved = (document.parent / unquote(target_path.split("#", 1)[0])).resolve()
+                # 同级业务仓库也可能使用旧目录；迁移授权只覆盖当前项目。
+                if not resolved.is_relative_to(root / ".agents/notes") and not resolved.is_relative_to(root / ".agents/skills/write-notes-like-deepseek"):
+                    return value
+            for old, new in replacements.items():
+                value = value.replace(old, new)
+            return value
+        # 行内代码也不能被当作入链修改。
+        parts = re.split(r"(`+.*?`+)", line)
+        lines.append("".join(part if index % 2 else pattern.sub(replace, part)
+                             for index, part in enumerate(parts)))
+    return "".join(lines)
+
+
+def plan_note_migration(target):
+    """明确要求统一到 docs 时迁移默认旧目录；与 update 分开，默认预览。"""
+    target = Path(target).expanduser().resolve()
+    if not target.is_dir():
+        raise ValueError("迁移目标必须是已有项目目录")
+    changes = Changes(target)
+    config_path, original = changes.read("workflow.config.json")
+    config = json.loads(original) if original is not None else {}
+    if not isinstance(config, dict) or config.get("notes_dir", ".agents/notes") not in {".agents/notes", "docs/notes"}:
+        raise ValueError("项目使用自定义 Note 目录，请按项目实际路径迁移")
+    old_root = destination(target, ".agents/notes")
+    new_root = destination(target, "docs/notes")
+    if (old_root.exists() and not old_root.is_dir()) or (new_root.exists() and not new_root.is_dir()):
+        raise ValueError("Note 路径不是目录")
+    # 先检查整批重名冲突；同名同内容也不擅自合并两条记录。
+    old_files = sorted(path for path in old_root.rglob("*") if path.is_file() or path.is_symlink())
+    for old in old_files:
+        relative = old.relative_to(old_root)
+        new = destination(target, "docs/notes/" + relative.as_posix())
+        if new.exists():
+            raise ValueError("迁移目标已存在，未写入任何文件：" + str(new))
+        if old.is_symlink():
+            raise ValueError("记录包含符号链接，未写入任何文件：" + str(old))
+    ignored = {".git", ".trellis", "ccpanes", "node_modules", ".dart_tool", ".fvm", "build", "dist", "work", "reference", "skills"}
+    documents = set()
+    for folder, directories, filenames in os.walk(target, followlinks=False):
+        directories[:] = [name for name in directories if name not in ignored]
+        documents.update(Path(folder) / name for name in filenames if name.endswith(".md"))
+    for path in sorted(documents | set(old_files)):
+        source_path, content = changes.read(path.relative_to(target).as_posix())
+        if path.is_relative_to(old_root):
+            relative = path.relative_to(old_root)
+            new, _ = changes.read("docs/notes/" + relative.as_posix())
+            if path.suffix == ".md":
+                content = rewrite_note_links(content.decode("utf-8"), path, target).encode("utf-8")
+            changes.write(new, content)
+            changes.write(source_path, None)
+        elif path.suffix == ".md":
+            rewritten = rewrite_note_links(content.decode("utf-8"), path, target).encode("utf-8")
+            if rewritten != content:
+                changes.write(source_path, rewritten)
+            else:
+                del changes.before[source_path]
+    config["notes_dir"] = "docs/notes"
+    changes.write(config_path, json_bytes(config))
+    if not old_files and not new_root.exists():
+        keep, _ = changes.read("docs/notes/.gitkeep")
+        changes.write(keep, b"")
+    return target, changes
+
+
 def apply(changes):
     """写入前再查基线；单文件原子替换，I/O 失败还原本批已写内容。"""
     for path, expected in changes.before.items():
@@ -377,6 +482,16 @@ def apply(changes):
         if failures:
             message += "\n需要核对：" + "\n".join(failures)
         raise ValueError(message) from exc
+    # 文件退役/迁移成功后仅清理空目录，保留其他任务的文件。
+    for path, content in reversed(applied):
+        if content is None:
+            parent = path.parent
+            while parent != changes.target:
+                try:
+                    parent.rmdir()
+                except OSError:
+                    break
+                parent = parent.parent
 
 
 @contextmanager
@@ -402,10 +517,10 @@ def checkout(repository, ref):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    action = argv.pop(0) if argv and argv[0] in {"install", "update"} else "install"
+    action = argv.pop(0) if argv and argv[0] in {"install", "update", "migrate-notes"} else "install"
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", type=Path, nargs="?" if action == "update" else None,
-                        default=Path.cwd() if action == "update" else None, help="已有项目目录")
+    parser.add_argument("target", type=Path, nargs="?" if action != "install" else None,
+                        default=Path.cwd() if action != "install" else None, help="已有项目目录")
     parser.add_argument("--apply", action="store_true", help="实际写入；默认只预览")
     parser.add_argument("--source", type=Path, help="使用已下载的源目录，不联网")
     parser.add_argument("--repo", help="升级来源 GitHub owner/repo 或 HTTPS 地址")
@@ -414,14 +529,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if action != "update" and (args.repo or args.ref):
         parser.error("--repo/--ref 仅适用于 update；首次安装先克隆或指定 --source")
-    if action == "update" and args.adopt:
+    if action != "install" and args.adopt:
         parser.error("--adopt 仅适用于 install")
+    if action == "migrate-notes" and args.source:
+        parser.error("migrate-notes 使用本地项目文件，不接受 --source")
     if args.source and (args.repo or args.ref):
         parser.error("--source 与 --repo/--ref 不能同时使用")
 
     def execute(source):
-        target, changes = plan_update(args.target, source) if action == "update" else plan(args.target, source, args.adopt)
-        print(("实际" if args.apply else "预览") + ("升级：" if action == "update" else "接入："), target)
+        if action == "migrate-notes":
+            target, changes = plan_note_migration(args.target)
+        else:
+            target, changes = plan_update(args.target, source) if action == "update" else plan(args.target, source, args.adopt)
+        print(("实际" if args.apply else "预览") + {"update": "升级：", "install": "接入：", "migrate-notes": "迁移记录："}[action], target)
         for path, content in changes:
             operation = "移除：" if content is None else "更新：" if path.exists() else "新增："
             print(operation + path.relative_to(target).as_posix())
@@ -429,6 +549,14 @@ def main(argv=None):
             print("保留项目内容：" + "、".join(changes.preserved))
         if args.apply:
             apply(changes)
+            if action == "migrate-notes":
+                old_root = destination(target, ".agents/notes")
+                # 旧目录可能预建了没有文件的生命周期/分类树。
+                for folder, _, _ in os.walk(old_root, topdown=False, followlinks=False):
+                    try:
+                        Path(folder).rmdir()
+                    except OSError:
+                        pass
         print(f"{'已处理' if args.apply else '待处理'} {len(changes)} 项。")
         return 0
 

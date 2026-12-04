@@ -18,7 +18,7 @@ import sys
 from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-NOTES_DIR = ROOT / ".agents" / "notes"
+NOTES_DIR = ROOT / "docs" / "notes"
 EVIDENCE_DIR = ROOT / "docs" / "ux-evidence"
 EVIDENCE_READMES = ["README.md", "report.md"]
 RELEASES_DIR = ROOT / "docs" / "releases"
@@ -27,7 +27,7 @@ LINK_DOCS = [ROOT / "docs" / "ai-workflow.md", ROOT / "docs" / "workflow.md", RO
 ALLOW_NO_RELEASES = True
 RELEASE_REQUIRED = {"md", "build", "package", "online"}
 RELEASE_OPTIONAL = set()
-DEFAULT_CONFIG = {'version': 1, 'notes_dir': '.agents/notes', 'evidence_dir': 'docs/ux-evidence', 'evidence_readmes': ['README.md', 'report.md'], 'releases_dir': 'docs/releases', 'allow_no_releases': True, 'release_required': ['md', 'build', 'package', 'online'], 'release_optional': [], 'link_docs': ['AGENTS.md', 'docs/ai-workflow.md', 'docs/workflow.md'], 'link_globs': ['templates/**/*.md', '.agents/skills/**/*.md', 'docs/**/*.md']}
+DEFAULT_CONFIG = {'version': 1, 'notes_dir': 'docs/notes', 'evidence_dir': 'docs/ux-evidence', 'evidence_readmes': ['README.md', 'report.md'], 'releases_dir': 'docs/releases', 'allow_no_releases': True, 'release_required': ['md', 'build', 'package', 'online'], 'release_optional': [], 'link_docs': ['AGENTS.md', 'docs/ai-workflow.md', 'docs/workflow.md'], 'link_globs': ['templates/**/*.md', 'docs/**/*.md']}
 
 
 def configure(root, config_path=None):

@@ -2,7 +2,7 @@
 
 一套按风险选择流程、按验收问题选择验证的 AI 开发工作流。包含执行手册、AGENTS 入口、项目内决策留痕、模板、配置、自检和 install/update。源自 momofish-android，保留[原版参考](reference/README.md)。
 
-当前版本 **1.5.0**。上游：[wobushiyoushen0214/lee-ai-workflow](https://github.com/wobushiyoushen0214/lee-ai-workflow)。工作流与留痕规则随项目携带，无需安装全局 Codex 技能。前一版减少重复截图、验证和文档的六项理由见[决策记录](.agents/notes/implemented/process/2026-11-23-risk-based-workflow.md)。
+当前版本 **1.6.0**。上游：[wobushiyoushen0214/lee-ai-workflow](https://github.com/wobushiyoushen0214/lee-ai-workflow)。留痕规则已并入工作流手册，无独立 Skill 依赖；记录统一到 docs，决定与验证结论只写一份。前一版减少重复截图、验证和文档的六项理由见[决策记录](docs/notes/implemented/process/2026-11-23-risk-based-workflow.md)。
 
 ## 把仓库地址交给 AI
 
@@ -22,7 +22,7 @@ AI 首次安装且用户尚未选择可选组件时，先按[安装选择](templ
 
 1. [完整工作流](docs/ai-workflow.md)：任务、方案、设计、实现、检查、验证、证据、提交、发布、异常、协作、交接和 DoD。
 2. [项目适配表](docs/workflow.md)：填写技术栈、真实命令、测试范围、环境和发布边界。
-3. [AI 入口](AGENTS.md)、[模板](templates/README.md)、[决策留痕技能](.agents/skills/write-notes-like-deepseek/SKILL.md)。
+3. [AI 入口](AGENTS.md)、[模板](templates/README.md)、[手册内留痕规则](docs/ai-workflow.md#51-方案记录规则)。
 4. [来源与原版](reference/README.md)：完整历史工作流和 Android 辅助工具原文。
 
 ## 本目录直接试

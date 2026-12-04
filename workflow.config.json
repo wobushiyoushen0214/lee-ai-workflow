@@ -1,20 +1,10 @@
 {
-  "version": 1,
-  "notes_dir": ".agents/notes",
+  "allow_no_releases": true,
   "evidence_dir": "docs/ux-evidence",
   "evidence_readmes": [
     "README.md",
     "report.md"
   ],
-  "releases_dir": "docs/releases",
-  "allow_no_releases": true,
-  "release_required": [
-    "md",
-    "build",
-    "package",
-    "online"
-  ],
-  "release_optional": [],
   "link_docs": [
     "AGENTS.md",
     "docs/ai-workflow.md",
@@ -22,7 +12,16 @@
   ],
   "link_globs": [
     "templates/**/*.md",
-    ".agents/skills/**/*.md",
     "docs/**/*.md"
-  ]
+  ],
+  "notes_dir": "docs/notes",
+  "release_optional": [],
+  "release_required": [
+    "md",
+    "build",
+    "package",
+    "online"
+  ],
+  "releases_dir": "docs/releases",
+  "version": 1
 }

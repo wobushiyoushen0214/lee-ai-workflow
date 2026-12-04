@@ -6,7 +6,7 @@
 
 ## 改动与核对
 
-六项决定与原因只在 [Agent Note](../../../.agents/notes/implemented/process/2026-11-23-risk-based-workflow.md) 记录。
+六项决定与原因只在 [Agent Note](../../../docs/notes/implemented/process/2026-11-23-risk-based-workflow.md) 记录。
 
 | 检查 | 命令/方法 | 结果与原始输出 |
 |---|---|---|

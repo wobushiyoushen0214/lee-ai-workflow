@@ -19,7 +19,7 @@ class WorkflowChecksTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        self.notes = self.root / ".agents" / "notes"
+        self.notes = self.root / "docs" / "notes"
         self.evidence = self.root / "docs" / "ux-evidence"
         self.notes.mkdir(parents=True)
         self.evidence.mkdir(parents=True)
@@ -44,7 +44,7 @@ class WorkflowChecksTest(unittest.TestCase):
             body = "## Decision\n决定\n## Validation\n已核对\n## Consequences\n代价\n"
         archived = "Archived: 2026-11-04\n" if lifecycle == "archived" else ""
         return self.write(
-            f".agents/notes/{lifecycle}/process/2026-11-04-fixture.md",
+            f"docs/notes/{lifecycle}/process/2026-11-04-fixture.md",
             f"# Agent Note: 夹具\n\nStatus: {status}\n{archived}\n"
             f"## Problem\n问题\n{body}## Alternatives considered\n保留现状\n",
         )

@@ -137,6 +137,129 @@ class UpdateWorkflowTest(unittest.TestCase):
             installer.plan_update(self.target, self.new)
         self.assertEqual(self.tree(), before)
 
+    def legacy_skill(self, content=b"legacy rules"):
+        path = self.write(self.target, ".agents/skills/write-notes-like-deepseek/SKILL.md", content)
+        state = installer.installed(self.target)
+        state["files"][path.relative_to(self.target).as_posix()] = installer.digest(content)
+        self.write(self.target, installer.STATE, installer.json_bytes(state))
+        return path
+
+    def test_old_skill_baseline_is_accepted_and_unmodified_skill_is_retired(self):
+        self.install()
+        path = self.legacy_skill()
+        self.update()
+        self.assertFalse(path.exists())
+        self.assertNotIn(path.relative_to(self.target).as_posix(), installer.installed(self.target)["files"])
+
+    def test_new_package_omits_legacy_skill_but_explicit_old_package_keeps_it(self):
+        path = ".agents/skills/write-notes-like-deepseek/SKILL.md"
+        self.write(self.new, path, b"old package rules")
+        contents, _, _ = installer.snapshot(self.new)
+        self.assertIn(path, contents)
+        package = json.loads((self.new / installer.PACKAGE).read_text())
+        package["version"] = "1.6.0"
+        self.write(self.new, installer.PACKAGE, installer.json_bytes(package))
+        contents, _, _ = installer.snapshot(self.new)
+        self.assertNotIn(path, contents)
+
+    def test_customized_legacy_skill_blocks_update_without_deleting_changes(self):
+        self.install()
+        path = self.legacy_skill()
+        path.write_bytes(b"project custom rules")
+        before = self.tree()
+        with self.assertRaisesRegex(ValueError, "本地与上游同时改动"):
+            installer.plan_update(self.target, self.new)
+        self.assertEqual(self.tree(), before)
+
+    def test_note_migration_keeps_content_status_and_custom_config(self):
+        self.write(self.target, "workflow.config.json", installer.json_bytes({"notes_dir": ".agents/notes", "evidence_dir": "custom/evidence"}))
+        content = b"# Agent Note: legacy\n\nStatus: implemented\nArchived: 2026-11-23\n\nunchanged local edits\n"
+        self.write(self.target, ".agents/notes/archived/process/2026-11-23-a.md", content)
+        self.write(self.target, "docs/report.md", b'[decision](../.agents/notes/archived/process/2026-11-23-a.md#why)\n')
+        before = self.tree()
+        _, changes = installer.plan_note_migration(self.target)
+        self.assertEqual(self.tree(), before)
+        installer.apply(changes)
+        self.assertEqual((self.target / "docs/notes/archived/process/2026-11-23-a.md").read_bytes(), content)
+        self.assertFalse((self.target / ".agents/notes/archived/process/2026-11-23-a.md").exists())
+        self.assertEqual((self.target / "docs/report.md").read_bytes(), b'[decision](../docs/notes/archived/process/2026-11-23-a.md#why)\n')
+        self.assertEqual(json.loads((self.target / "workflow.config.json").read_text()), {"notes_dir": "docs/notes", "evidence_dir": "custom/evidence"})
+        self.assertEqual(installer.plan_note_migration(self.target)[1], [])
+
+    def test_note_migration_target_collision_blocks_whole_batch(self):
+        relative = "implemented/process/2026-11-23-a.md"
+        self.write(self.target, ".agents/notes/" + relative, b"local edits")
+        self.write(self.target, "docs/notes/" + relative, b"other record")
+        before = self.tree()
+        with self.assertRaisesRegex(ValueError, "迁移目标已存在"):
+            installer.plan_note_migration(self.target)
+        self.assertEqual(self.tree(), before)
+
+    def test_note_migration_does_not_guess_custom_path_or_follow_symlinks(self):
+        self.write(self.target, "workflow.config.json", b'{"notes_dir": "review/notes"}')
+        with self.assertRaisesRegex(ValueError, "自定义"):
+            installer.plan_note_migration(self.target)
+        (self.target / "workflow.config.json").unlink()
+        note = self.write(self.target, ".agents/notes/implemented/process/2026-11-23-a.md", b"note")
+        note.unlink()
+        note.symlink_to(self.write(self.root, "outside.md", b"outside"))
+        with self.assertRaisesRegex(ValueError, "符号链接"):
+            installer.plan_note_migration(self.target)
+
+    def test_note_migration_concurrent_edits_and_io_failure_are_preserved(self):
+        note = self.write(self.target, ".agents/notes/implemented/process/2026-11-23-a.md", b"note")
+        _, changes = installer.plan_note_migration(self.target)
+        note.write_bytes(b"later local edit")
+        before = self.tree()
+        with self.assertRaisesRegex(ValueError, "发生变化"):
+            installer.apply(changes)
+        self.assertEqual(self.tree(), before)
+        _, changes = installer.plan_note_migration(self.target)
+        original_write = installer.atomic_write
+        calls = 0
+        def fail_after_move(path, content):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("fixture disk failure")
+            original_write(path, content)
+        with mock.patch.object(installer, "atomic_write", side_effect=fail_after_move):
+            with self.assertRaisesRegex(ValueError, "已还原"):
+                installer.apply(changes)
+        self.assertEqual(self.tree(), before)
+
+    def test_migration_rewrites_only_local_markdown_links(self):
+        text = ('old prose .agents/notes/a.md\n'
+                '[note](../.agents/notes/a.md#why)\n'
+                '[angle](<../.agents/notes/a.md> "title")\n'
+                '[ref]: ../.agents/notes/a.md "title"\n'
+                '[skill](../.agents/skills/write-notes-like-deepseek/SKILL.md)\n'
+                '[remote](https://example.com/.agents/notes/a.md)\n'
+                '`[code](../.agents/notes/a.md)`\n'
+                '```md\n[fake](../.agents/notes/a.md)\n```\n')
+        expected = text.replace('[note](../.agents/notes/', '[note](../docs/notes/').replace('[angle](<../.agents/notes/', '[angle](<../docs/notes/').replace('[ref]: ../.agents/notes/', '[ref]: ../docs/notes/').replace('[skill](../.agents/skills/write-notes-like-deepseek/SKILL.md)', '[skill](../docs/ai-workflow.md#51-方案记录规则)')
+        self.assertEqual(installer.rewrite_note_links(text), expected)
+
+    def test_migrate_notes_cli_preview_and_apply_do_not_use_network(self):
+        self.write(self.target, ".agents/notes/implemented/process/2026-11-23-a.md", b"note")
+        before = self.tree()
+        with mock.patch.object(installer, "checkout", side_effect=AssertionError("不联网")):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(installer.main(["migrate-notes", str(self.target)]), 0)
+                self.assertEqual(self.tree(), before)
+                self.assertEqual(installer.main(["migrate-notes", str(self.target), "--apply"]), 0)
+        self.assertTrue((self.target / "docs/notes/implemented/process/2026-11-23-a.md").is_file())
+
+    def test_note_migration_keeps_links_to_other_repositories(self):
+        self.write(self.target, ".agents/notes/implemented/process/2026-11-23-a.md", b"note")
+        text = ('[local](../.agents/notes/implemented/process/2026-11-23-a.md)\n'
+                '[other](../../other/.agents/notes/implemented/process/2026-11-23-a.md#why)\n'
+                '[other skill](../../other/.agents/skills/write-notes-like-deepseek/SKILL.md)\n')
+        path = self.write(self.target, "docs/report.md", text.encode())
+        _, changes = installer.plan_note_migration(self.target)
+        installer.apply(changes)
+        self.assertEqual(path.read_text(), text.replace('[local](../.agents/notes/', '[local](../docs/notes/'))
+
     def test_new_file_collision_is_not_overwritten(self):
         self.write(self.new, "templates/new.txt", b"upstream template")
         self.install()

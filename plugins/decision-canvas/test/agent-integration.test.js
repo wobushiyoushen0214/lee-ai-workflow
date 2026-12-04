@@ -11,7 +11,7 @@ import { startHttpServer } from '../lib/http-server.js';
 import { scanWorkspace } from '../lib/graph.js';
 import { fixture, localFs, note, proposal } from './helpers.js';
 
-const sourcePath='.agents/notes/implemented/feature/2026-11-26-source.md';
+const sourcePath='docs/notes/implemented/feature/2026-11-26-source.md';
 async function setup(t) {
   const f=await fixture(t);
   const service=new DecisionCanvasService(f.ctx);

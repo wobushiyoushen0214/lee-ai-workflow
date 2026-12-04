@@ -8,9 +8,9 @@
 
 克隆上游后执行 `python3 scripts/lee-workflow.py install /path/to/project` 查看计划，加 `--apply` 才写入。已有项目业务文件和 AGENTS 原文保留；遇到同名不同内容先整批拒绝，核对差异后再接入。
 
-接入的范围是手册、此文、适配表、配置、模板、检查器及回归、项目内留痕技能和来源参考。不会复制上游的维护 Note、运行证据、根 README、Git 仓库或业务代码，不执行构建或发布。
+接入的范围是含留痕规则的手册、此文、适配表、配置、模板、检查器及回归和来源参考。不分发独立留痕 Skill，不复制上游的维护 Note、运行证据、根 README、Git 仓库或业务代码，不执行构建或发布。
 
-填写 [项目适配表](workflow.md) 和 `workflow.config.json`，记录本项目真实命令、设计源、必要特殊要求与发布边界。默认配置接受 `README.md` 或 `report.md` 证据入口；其他名称可设置 `evidence_readmes`。项目内 `.agents/skills/write-notes-like-deepseek/SKILL.md` 提供留痕规则，无需全局安装。
+填写 [项目适配表](workflow.md) 和 `workflow.config.json`，记录本项目真实命令、设计源、必要特殊要求与发布边界。默认决策、证据和发布记录均在 docs；留痕纪律见[手册 §5.1](ai-workflow.md#51-方案记录规则)。配置接受 `README.md` 或 `report.md` 证据入口；其他名称可设置 `evidence_readmes`。
 
 ## update
 
@@ -25,7 +25,7 @@ python3 scripts/lee-workflow.py update --apply
 
 | 内容 | 升级处理 |
 |---|---|
-| 通用手册、模板、脚本、项目内技能及来源参考 | 基线未变时更新；上游移除且本地未改的受管理文件一并移除 |
+| 通用手册、模板、脚本及来源参考 | 基线未变时更新；上游移除且本地未改的受管理文件一并移除，包含已退役的旧留痕 Skill；定制冲突整批拒绝 |
 | AGENTS | 只替换受管理块，块外字节保留；旧 `momofish-workflow` 标记沿用以兼容已接入项目 |
 | `docs/workflow.md`、`workflow.config.json` | 项目适配文件，保留现有内容；新模板字段在升级后按实际需求合并 |
 | 业务文件、Note、证据、发布记录 | 不接管、不复制上游维护记录 |
@@ -40,6 +40,19 @@ python3 scripts/lee-workflow.py update --source /path/to/lee-ai-workflow --apply
 ```
 
 `--ref` 只指定本次获取的版本，之后省略时继续使用主分支。可用 `--repo owner/repo` 指定本次 GitHub 来源；离线 `--source` 不与 `--repo/--ref` 混用。指定旧版本相当于回退流程，同样保留项目适配并执行冲突检查。
+
+### 将旧记录统一到 docs
+
+普通 update 保留项目配置和记录目录，不自动迁移自定义路径。明确选择统一到 docs 后，在升级到 1.6.0 的项目根目录执行：
+
+```bash
+python3 scripts/lee-workflow.py migrate-notes
+python3 scripts/lee-workflow.py migrate-notes --apply
+```
+
+迁移把 `.agents/notes/` 的文件移到 `docs/notes/`，更新 `notes_dir` 和 Markdown 入链，保留状态、日期、历史叙述及未提交内容。项目自定义目录不代猜；目标重名、符号链接、预览后改动会阻止整批写入，I/O 失败还原本批文件。历史快照、日志、构建输出和代码样例保留原路径；AGENTS 块外的现行路径说明和适配表由维护者同步。迁移后运行结构自检。
+
+有 Note 时，决定与验证结论在 Note 中保存一份，证据 README 只索引产物并引用它；不因记录都位于 docs 就再写两份报告。
 
 ## 旧版接入与冲突
 
@@ -75,7 +88,7 @@ adopt 只允许项目适配文件与上游不同，其他已有分发文件及�
 
 Agent 读取项目实际根目录，调用 `decision_canvas` 工具登记工作区，再用 `open_ui` 取得 URL；在 Codex 中通过 `open_in_codex` 的 `placement: right` 打开右侧浏览器，其他宿主使用其浏览器或提供本地链接。也可以显式使用插件的 `$decision-canvas` Skill。仅调用 Skill 就打开画布，不自动分析；已有聊天未加载 MCP 时由 Skill 使用随包 CLI 打开；不以猜测的节点或版本执行保存。
 
-画布按 `workflow.config.json` 读取 `notes_dir`、`evidence_dir`、`evidence_readmes`、`releases_dir`。默认决策仍为 `.agents/notes/`，证据支持 README.md 和 report.md。正文只保留在原 Markdown 文件中；画布元数据在 `.agents/canvas/`。
+画布按 `workflow.config.json` 读取 `notes_dir`、`evidence_dir`、`evidence_readmes`、`releases_dir`。默认决策为 `docs/notes/`，旧项目的显式配置继续有效；证据支持 README.md 和 report.md。正文只保留在原 Markdown 文件中；画布元数据在 `.agents/canvas/`，它是工具状态，不是第二份决策记录。
 
 重要决定仍按执行手册 §5 先写 proposed，完成后转 implemented，否决写 rejected。画布保存 proposed 不表示批准实施，不能自动把历史记录判为过时、已取代或已验证。没有安装画布时直接使用原有文件检索与工作流。
 

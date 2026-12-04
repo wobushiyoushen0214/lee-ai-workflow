@@ -100,7 +100,7 @@ export class AnalysisRuns {
   }
   async saveProposal(workspaceId, input, index) {
     const write = async entry => {
-      const path = proposalPath(input.category, input.slug).replace(/^\.agents\/notes\//, `${index.workflow.notesDir}/`);
+      const path = proposalPath(input.category, input.slug, undefined, index.workflow.notesDir);
       let content = validateProposal(input.content), record;
       if (input.runId) {
         record = await this.read(entry, input.runId);

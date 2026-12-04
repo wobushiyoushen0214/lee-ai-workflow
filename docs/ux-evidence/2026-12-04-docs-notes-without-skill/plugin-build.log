@@ -1,0 +1,5 @@
+
+> decision-canvas@0.1.0 build
+> node tools/build.mjs
+
+Built browser, CLI and self-contained MCP server; 101 dependency notices.

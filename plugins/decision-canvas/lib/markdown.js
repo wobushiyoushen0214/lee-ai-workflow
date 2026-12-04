@@ -69,7 +69,7 @@ export function validateProposal(content) {
   check(typeof content === 'string' && content.length <= 100000, 'invalid-proposal', '提案内容无效或过长');
   const lines = content.replaceAll('\r\n','\n').trim().split('\n');
   check(/^# Agent Note: \S/.test(lines[0]) && lines[1] === '' && lines[2] === 'Status: proposed', 'invalid-proposal', '提案必须以 Agent Note 标题、空行、Status: proposed 开头');
-  const doc = parseDocument({ path:'.agents/notes/proposed/feature/2000-01-01-draft.md', content });
+  const doc = parseDocument({ path:'docs/notes/proposed/feature/2000-01-01-draft.md', content });
   check(doc.headings.filter(h=>h.depth===2)[0]?.title === 'Problem', 'invalid-proposal', '首节必须是 Problem');
   for (const heading of ['Problem','Proposal','Alternatives considered','Acceptance criteria','Risks']) check(doc.sections[heading]?.trim(), 'invalid-proposal', `提案缺少非空章节：${heading}`);
   check(lines.filter(line=>line.startsWith('Status:')).length === 1, 'invalid-proposal', '提案只能包含一个 Status 状态行');

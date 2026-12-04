@@ -1,0 +1,6 @@
+首次验证输出摘要，失败不计通过。
+命令：node --test test/*.test.js（源码目录）
+结果：37 通过 / 4 失败。
+HTTP 页面：400 !== 200；MCP：Connection closed；打包 CLI：server exited before URL。源码目录的 dist 文件在任务开始前已被删除。
+新增旧路径兼容测试：Cannot read properties of undefined (reading path)，测试误用了 kind=note；实际节点 kind=decision，已纠正。
+后续在隔离副本构建并运行完整验证，保持原工作区的 dist 删除状态。

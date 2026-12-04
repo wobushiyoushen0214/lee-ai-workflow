@@ -40,7 +40,7 @@
 
 ## 8. 对应决定
 
-见 [提取决策](../../../.agents/notes/implemented/process/2026-11-11-portable-workflow-extraction.md)。
+见 [提取决策](../../../docs/notes/implemented/process/2026-11-11-portable-workflow-extraction.md)。
 
 ## 9. 提交与发布
 

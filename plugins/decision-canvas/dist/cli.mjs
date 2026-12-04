@@ -34,9 +34,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/extend/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/extend/index.js
 var require_extend = __commonJS({
-  "node_modules/extend/index.js"(exports, module) {
+  "../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/extend/index.js"(exports, module) {
     "use strict";
     var hasOwn = Object.prototype.hasOwnProperty;
     var toStr = Object.prototype.toString;
@@ -178,12 +178,12 @@ async function mapLimit(items, concurrency, mapper) {
   }));
   return result;
 }
-function proposalPath(category, slug, date = /* @__PURE__ */ new Date()) {
+function proposalPath(category, slug, date = /* @__PURE__ */ new Date(), notesDir = "docs/notes") {
   check(CATEGORIES.includes(category), "invalid-category", "\u8BF7\u9009\u62E9\u6709\u6548\u7684\u51B3\u7B56\u5206\u7C7B");
   const safe = text(slug, "\u6587\u4EF6\u4E3B\u9898", 100).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 70);
   check(safe.length > 0, "invalid-input", "\u6587\u4EF6\u4E3B\u9898\u9700\u8981\u5305\u542B\u6587\u5B57\u6216\u6570\u5B57");
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-  return `.agents/notes/proposed/${category}/${day}-${safe}.md`;
+  return `${relativePath(notesDir)}/proposed/${category}/${day}-${safe}.md`;
 }
 
 // lib/workspace-fs.js
@@ -470,7 +470,7 @@ import { posix as posix5 } from "node:path";
 // lib/workflow-config.js
 import { posix as posix3 } from "node:path";
 var DEFAULT_WORKFLOW = {
-  notesDir: ".agents/notes",
+  notesDir: "docs/notes",
   evidenceDir: "docs/ux-evidence",
   releasesDir: "docs/releases",
   evidenceReadmes: ["README.md", "report.md"]
@@ -498,21 +498,21 @@ async function readWorkflowConfig(files) {
   return result;
 }
 
-// node_modules/bail/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/bail/index.js
 function bail(error) {
   if (error) {
     throw error;
   }
 }
 
-// node_modules/unified/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unified/lib/index.js
 var import_extend = __toESM(require_extend(), 1);
 
-// node_modules/devlop/lib/default.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/devlop/lib/default.js
 function ok() {
 }
 
-// node_modules/is-plain-obj/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/is-plain-obj/index.js
 function isPlainObject(value) {
   if (typeof value !== "object" || value === null) {
     return false;
@@ -521,7 +521,7 @@ function isPlainObject(value) {
   return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);
 }
 
-// node_modules/trough/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/trough/lib/index.js
 function trough() {
   const fns = [];
   const pipeline = { run, use };
@@ -605,7 +605,7 @@ function wrap(middleware, callback) {
   }
 }
 
-// node_modules/unist-util-stringify-position/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unist-util-stringify-position/lib/index.js
 function stringifyPosition(value) {
   if (!value || typeof value !== "object") {
     return "";
@@ -631,7 +631,7 @@ function index(value) {
   return value && typeof value === "number" ? value : 1;
 }
 
-// node_modules/vfile-message/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/vfile-message/lib/index.js
 var VFileMessage = class extends Error {
   /**
    * Create a message for `reason`.
@@ -794,16 +794,16 @@ Object.defineProperties(VFileMessage.prototype, {
   source: { configurable: true, enumerable: true, writable: true }
 });
 
-// node_modules/vfile/lib/minpath.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/vfile/lib/minpath.js
 import { default as default2 } from "node:path";
 
-// node_modules/vfile/lib/minproc.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/vfile/lib/minproc.js
 import { default as default3 } from "node:process";
 
-// node_modules/vfile/lib/minurl.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/vfile/lib/minurl.js
 import { fileURLToPath } from "node:url";
 
-// node_modules/vfile/lib/minurl.shared.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/vfile/lib/minurl.shared.js
 function isUrl(fileUrlOrPath) {
   return Boolean(
     fileUrlOrPath !== null && typeof fileUrlOrPath === "object" && "href" in fileUrlOrPath && fileUrlOrPath.href && "protocol" in fileUrlOrPath && fileUrlOrPath.protocol && // @ts-expect-error: indexing is fine.
@@ -811,7 +811,7 @@ function isUrl(fileUrlOrPath) {
   );
 }
 
-// node_modules/vfile/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/vfile/lib/index.js
 var order = (
   /** @type {const} */
   [
@@ -1267,7 +1267,7 @@ function isUint8Array(value) {
   );
 }
 
-// node_modules/unified/lib/callable-instance.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unified/lib/callable-instance.js
 var CallableInstance = (
   /**
    * @type {new <Parameters extends Array<unknown>, Result>(property: string | symbol) => (...parameters: Parameters) => Result}
@@ -1296,7 +1296,7 @@ var CallableInstance = (
   })
 );
 
-// node_modules/unified/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unified/lib/index.js
 var own = {}.hasOwnProperty;
 var Processor = class _Processor extends CallableInstance {
   /**
@@ -1932,7 +1932,7 @@ function isUint8Array2(value) {
   );
 }
 
-// node_modules/mdast-util-to-string/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-string/lib/index.js
 var emptyOptions = {};
 function toString(value, options) {
   const settings = options || emptyOptions;
@@ -1969,7 +1969,7 @@ function node(value) {
   return Boolean(value && typeof value === "object");
 }
 
-// node_modules/character-entities/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/character-entities/index.js
 var characterEntities = {
   AElig: "\xC6",
   AMP: "&",
@@ -4098,13 +4098,13 @@ var characterEntities = {
   zwnj: "\u200C"
 };
 
-// node_modules/decode-named-character-reference/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/decode-named-character-reference/index.js
 var own2 = {}.hasOwnProperty;
 function decodeNamedCharacterReference(value) {
   return own2.call(characterEntities, value) ? characterEntities[value] : false;
 }
 
-// node_modules/micromark-util-chunked/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-chunked/index.js
 function splice(list3, start, remove, items) {
   const end = list3.length;
   let chunkStart = 0;
@@ -4138,7 +4138,7 @@ function push(list3, items) {
   return items;
 }
 
-// node_modules/micromark-util-combine-extensions/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-combine-extensions/index.js
 var hasOwnProperty = {}.hasOwnProperty;
 function combineExtensions(extensions) {
   const all2 = {};
@@ -4178,7 +4178,7 @@ function constructs(existing, list3) {
   splice(existing, 0, 0, before);
 }
 
-// node_modules/micromark-util-decode-numeric-character-reference/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-decode-numeric-character-reference/index.js
 function decodeNumericCharacterReference(value, base) {
   const code3 = Number.parseInt(value, base);
   if (
@@ -4196,12 +4196,12 @@ function decodeNumericCharacterReference(value, base) {
   return String.fromCodePoint(code3);
 }
 
-// node_modules/micromark-util-normalize-identifier/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-normalize-identifier/index.js
 function normalizeIdentifier(value) {
   return value.replace(/[\t\n\r ]+/g, " ").replace(/^ | $/g, "").toLowerCase().toUpperCase();
 }
 
-// node_modules/micromark-util-character/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-character/index.js
 var asciiAlpha = regexCheck(/[A-Za-z]/);
 var asciiAlphanumeric = regexCheck(/[\dA-Za-z]/);
 var asciiAtext = regexCheck(/[#-'*+\--9=?A-Z^-~]/);
@@ -4233,7 +4233,7 @@ function regexCheck(regex) {
   }
 }
 
-// node_modules/micromark-factory-space/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-factory-space/index.js
 function factorySpace(effects, ok3, type, max) {
   const limit = max ? max - 1 : Infinity;
   let size = 0;
@@ -4278,7 +4278,7 @@ function factorySpaceMinMax(effects, ok3, nok, type, min, max) {
   }
 }
 
-// node_modules/micromark/lib/initialize/content.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/initialize/content.js
 var content = {
   tokenize: initializeContent
 };
@@ -4328,7 +4328,7 @@ function initializeContent(effects) {
   }
 }
 
-// node_modules/micromark-util-edit-map/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-edit-map/index.js
 var EditMap = class {
   /**
    * Create a new edit map.
@@ -4426,7 +4426,7 @@ function addImplementation(editMap, at, remove, add, before) {
   editMap.index.set(at, change);
 }
 
-// node_modules/micromark/lib/initialize/document.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/initialize/document.js
 var document = {
   tokenize: initializeDocument
 };
@@ -4620,7 +4620,7 @@ function tokenizeContainer(effects, ok3, nok) {
   return factorySpace(effects, effects.attempt(this.parser.constructs.document, ok3, nok), "linePrefix", this.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4);
 }
 
-// node_modules/micromark-util-classify-character/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-classify-character/index.js
 function classifyCharacter(code3) {
   if (code3 === null || markdownLineEndingOrSpace(code3) || unicodeWhitespace(code3)) {
     return 1;
@@ -4630,7 +4630,7 @@ function classifyCharacter(code3) {
   }
 }
 
-// node_modules/micromark-util-resolve-all/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-resolve-all/index.js
 function resolveAll(constructs2, events, context) {
   const called = [];
   let index2 = -1;
@@ -4644,7 +4644,7 @@ function resolveAll(constructs2, events, context) {
   return events;
 }
 
-// node_modules/micromark-core-commonmark/lib/attention.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/attention.js
 var attention = {
   name: "attention",
   resolveAll: resolveAllAttention,
@@ -4767,7 +4767,7 @@ function movePoint(point3, offset) {
   point3._bufferIndex += offset;
 }
 
-// node_modules/micromark-core-commonmark/lib/autolink.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/autolink.js
 var autolink = {
   name: "autolink",
   tokenize: tokenizeAutolink
@@ -4868,7 +4868,7 @@ function tokenizeAutolink(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/blank-line.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/blank-line.js
 var blankLine = {
   partial: true,
   tokenize: tokenizeBlankLine
@@ -4883,7 +4883,7 @@ function tokenizeBlankLine(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/block-quote.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/block-quote.js
 var blockQuote = {
   continuation: {
     tokenize: tokenizeBlockQuoteContinuation
@@ -4941,7 +4941,7 @@ function exit(effects) {
   effects.exit("blockQuote");
 }
 
-// node_modules/micromark-core-commonmark/lib/character-escape.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/character-escape.js
 var characterEscape = {
   name: "characterEscape",
   tokenize: tokenizeCharacterEscape
@@ -4967,7 +4967,7 @@ function tokenizeCharacterEscape(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/character-reference.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/character-reference.js
 var characterReference = {
   name: "characterReference",
   tokenize: tokenizeCharacterReference
@@ -5032,7 +5032,7 @@ function tokenizeCharacterReference(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/partial-non-lazy-continuation.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/partial-non-lazy-continuation.js
 var nonLazyContinuation = {
   partial: true,
   tokenize: tokenizeNonLazyContinuation
@@ -5054,7 +5054,7 @@ function tokenizeNonLazyContinuation(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/code-fenced.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/code-fenced.js
 var codeFenced = {
   concrete: true,
   name: "codeFenced",
@@ -5217,7 +5217,7 @@ function tokenizeCodeFenced(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/code-indented.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/code-indented.js
 var codeIndented = {
   name: "codeIndented",
   tokenize: tokenizeCodeIndented
@@ -5275,7 +5275,7 @@ function tokenizeFurtherStart(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/code-text.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/code-text.js
 var codeText = {
   name: "codeText",
   previous,
@@ -5390,7 +5390,7 @@ function tokenizeCodeText(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-util-subtokenize/lib/splice-buffer.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-subtokenize/lib/splice-buffer.js
 var SpliceBuffer = class {
   /**
    * @param {ReadonlyArray<T> | null | undefined} [initial]
@@ -5583,7 +5583,7 @@ function chunkedPush(list3, right) {
   }
 }
 
-// node_modules/micromark-util-subtokenize/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-subtokenize/index.js
 function subtokenize(eventsArray) {
   const jumps = {};
   let index2 = -1;
@@ -5736,7 +5736,7 @@ function subcontent(events, eventIndex) {
   return gaps;
 }
 
-// node_modules/micromark-core-commonmark/lib/content.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/content.js
 var content2 = {
   resolve: resolveContent,
   tokenize: tokenizeContent
@@ -5807,7 +5807,7 @@ function tokenizeContinuation(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-factory-destination/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-factory-destination/index.js
 function factoryDestination(effects, ok3, nok, type, literalType, literalMarkerType, rawType, stringType, max) {
   const limit = max || Number.POSITIVE_INFINITY;
   let balance = 0;
@@ -5899,7 +5899,7 @@ function factoryDestination(effects, ok3, nok, type, literalType, literalMarkerT
   }
 }
 
-// node_modules/micromark-factory-label/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-factory-label/index.js
 function factoryLabel(effects, ok3, nok, type, markerType, stringType) {
   const self = this;
   let size = 0;
@@ -5960,7 +5960,7 @@ function factoryLabel(effects, ok3, nok, type, markerType, stringType) {
   }
 }
 
-// node_modules/micromark-factory-title/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-factory-title/index.js
 function factoryTitle(effects, ok3, nok, type, markerType, stringType) {
   let marker;
   return start;
@@ -6022,7 +6022,7 @@ function factoryTitle(effects, ok3, nok, type, markerType, stringType) {
   }
 }
 
-// node_modules/micromark-factory-whitespace/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-factory-whitespace/index.js
 function factoryWhitespace(effects, ok3) {
   let seen;
   return start;
@@ -6041,7 +6041,7 @@ function factoryWhitespace(effects, ok3) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/definition.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/definition.js
 var definition = {
   name: "definition",
   tokenize: tokenizeDefinition
@@ -6127,7 +6127,7 @@ function tokenizeTitleBefore(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/hard-break-escape.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/hard-break-escape.js
 var hardBreakEscape = {
   name: "hardBreakEscape",
   tokenize: tokenizeHardBreakEscape
@@ -6148,7 +6148,7 @@ function tokenizeHardBreakEscape(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/heading-atx.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/heading-atx.js
 var headingAtx = {
   name: "headingAtx",
   resolve: resolveHeadingAtx,
@@ -6237,7 +6237,7 @@ function tokenizeHeadingAtx(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-util-html-tag-name/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-html-tag-name/index.js
 var htmlBlockNames = [
   "address",
   "article",
@@ -6304,7 +6304,7 @@ var htmlBlockNames = [
 ];
 var htmlRawNames = ["pre", "script", "style", "textarea"];
 
-// node_modules/micromark-core-commonmark/lib/html-flow.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/html-flow.js
 var htmlFlow = {
   concrete: true,
   name: "htmlFlow",
@@ -6663,7 +6663,7 @@ function tokenizeBlankLineBefore(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/html-text.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/html-text.js
 var htmlText = {
   name: "htmlText",
   tokenize: tokenizeHtmlText
@@ -6969,7 +6969,7 @@ function tokenizeHtmlText(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/label-end.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/label-end.js
 var labelEnd = {
   name: "labelEnd",
   resolveAll: resolveAllLabelEnd,
@@ -7195,7 +7195,7 @@ function tokenizeReferenceCollapsed(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/label-start-image.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/label-start-image.js
 var labelStartImage = {
   name: "labelStartImage",
   resolveAll: labelEnd.resolveAll,
@@ -7232,7 +7232,7 @@ function tokenizeLabelStartImage(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/label-start-link.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/label-start-link.js
 var labelStartLink = {
   name: "labelStartLink",
   resolveAll: labelEnd.resolveAll,
@@ -7260,7 +7260,7 @@ function tokenizeLabelStartLink(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/line-ending.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/line-ending.js
 var lineEnding = {
   name: "lineEnding",
   tokenize: tokenizeLineEnding
@@ -7275,7 +7275,7 @@ function tokenizeLineEnding(effects, ok3) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/thematic-break.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/thematic-break.js
 var thematicBreak = {
   name: "thematicBreak",
   tokenize: tokenizeThematicBreak
@@ -7314,7 +7314,7 @@ function tokenizeThematicBreak(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/list.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/list.js
 var list = {
   continuation: {
     tokenize: tokenizeListContinuation
@@ -7444,7 +7444,7 @@ function tokenizeListItemPrefixWhitespace(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-core-commonmark/lib/setext-underline.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-core-commonmark/lib/setext-underline.js
 var setextUnderline = {
   name: "setextUnderline",
   resolveTo: resolveToSetextUnderline,
@@ -7538,7 +7538,7 @@ function tokenizeSetextUnderline(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark/lib/initialize/flow.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/initialize/flow.js
 var flow = {
   tokenize: initializeFlow
 };
@@ -7576,7 +7576,7 @@ function initializeFlow(effects) {
   }
 }
 
-// node_modules/micromark/lib/initialize/text.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/initialize/text.js
 var resolver = {
   resolveAll: createResolver()
 };
@@ -7718,7 +7718,7 @@ function resolveAllLineSuffixes(events, context) {
   return events;
 }
 
-// node_modules/micromark/lib/constructs.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/constructs.js
 var constructs_exports = {};
 __export(constructs_exports, {
   attentionMarkers: () => attentionMarkers,
@@ -7793,7 +7793,7 @@ var disable = {
   null: []
 };
 
-// node_modules/micromark/lib/create-tokenizer.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/create-tokenizer.js
 function createTokenizer(parser2, initialize, from) {
   let point3 = {
     _bufferIndex: -1,
@@ -8119,7 +8119,7 @@ function serializeChunks(chunks, expandTabs) {
   return result.join("");
 }
 
-// node_modules/micromark/lib/parse.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/parse.js
 function parse(options) {
   const settings = options || {};
   const constructs2 = (
@@ -8145,14 +8145,14 @@ function parse(options) {
   }
 }
 
-// node_modules/micromark/lib/postprocess.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/postprocess.js
 function postprocess(events) {
   while (!subtokenize(events)) {
   }
   return events;
 }
 
-// node_modules/micromark/lib/preprocess.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark/lib/preprocess.js
 var search = /[\0\t\n\r]/g;
 function preprocess() {
   let column = 1;
@@ -8232,7 +8232,7 @@ function preprocess() {
   }
 }
 
-// node_modules/micromark-util-decode-string/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-util-decode-string/index.js
 var characterEscapeOrReference = /\\([!-/:-@[-`{-~])|&(#(?:\d{1,7}|x[\da-f]{1,6})|[\da-z]{1,31});/gi;
 function decodeString(value) {
   return value.replace(characterEscapeOrReference, decode);
@@ -8250,7 +8250,7 @@ function decode($0, $1, $2) {
   return decodeNamedCharacterReference($2) || $0;
 }
 
-// node_modules/mdast-util-from-markdown/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-from-markdown/lib/index.js
 var own3 = {}.hasOwnProperty;
 function fromMarkdown(value, encoding, options) {
   if (encoding && typeof encoding === "object") {
@@ -9020,7 +9020,7 @@ function defaultOnError(left, right) {
   }) + ") is still open");
 }
 
-// node_modules/remark-parse/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/remark-parse/lib/index.js
 function remarkParse(options) {
   const self = this;
   self.parser = parser2;
@@ -9037,7 +9037,7 @@ function remarkParse(options) {
   }
 }
 
-// node_modules/ccount/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/ccount/index.js
 function ccount(value, character) {
   const source = String(value);
   if (typeof character !== "string") {
@@ -9052,7 +9052,7 @@ function ccount(value, character) {
   return count;
 }
 
-// node_modules/escape-string-regexp/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/escape-string-regexp/index.js
 function escapeStringRegexp(string3) {
   if (typeof string3 !== "string") {
     throw new TypeError("Expected a string");
@@ -9060,7 +9060,7 @@ function escapeStringRegexp(string3) {
   return string3.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
 }
 
-// node_modules/unist-util-is/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unist-util-is/lib/index.js
 var convert = (
   // Note: overloads in JSDoc can’t yet use different `@template`s.
   /**
@@ -9159,12 +9159,12 @@ function looksLikeANode(value) {
   return value !== null && typeof value === "object" && "type" in value;
 }
 
-// node_modules/unist-util-visit-parents/lib/color.node.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unist-util-visit-parents/lib/color.node.js
 function color(d) {
   return "\x1B[33m" + d + "\x1B[39m";
 }
 
-// node_modules/unist-util-visit-parents/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unist-util-visit-parents/lib/index.js
 var empty = [];
 var CONTINUE = true;
 var EXIT = false;
@@ -9284,7 +9284,7 @@ function toResult(value) {
   return value === null || value === void 0 ? empty : [value];
 }
 
-// node_modules/mdast-util-find-and-replace/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-find-and-replace/lib/index.js
 function findAndReplace(tree, list3, options) {
   const settings = options || {};
   const ignored = convert(settings.ignore || []);
@@ -9387,7 +9387,7 @@ function toFunction(replace2) {
   };
 }
 
-// node_modules/mdast-util-gfm-autolink-literal/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-gfm-autolink-literal/lib/index.js
 var inConstruct = "phrasing";
 var notInConstruct = ["autolink", "link", "image", "label"];
 function gfmAutolinkLiteralFromMarkdown() {
@@ -9580,7 +9580,7 @@ function previous2(match) {
   return match.index === 0 || unicodeWhitespace(code3) || unicodePunctuation(code3);
 }
 
-// node_modules/mdast-util-gfm-footnote/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-gfm-footnote/lib/index.js
 footnoteReference.peek = footnoteReferencePeek;
 function enterFootnoteCallString() {
   this.buffer();
@@ -9693,7 +9693,7 @@ function mapAll(line, index2, blank) {
   return (blank ? "" : "    ") + line;
 }
 
-// node_modules/mdast-util-gfm-strikethrough/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-gfm-strikethrough/lib/index.js
 var constructsWithoutStrikethrough = [
   "autolink",
   "destinationLiteral",
@@ -9750,7 +9750,7 @@ function peekDelete() {
   return "~";
 }
 
-// node_modules/markdown-table/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/markdown-table/index.js
 function defaultStringLength(value) {
   return value.length;
 }
@@ -9893,7 +9893,7 @@ function toAlignment(value) {
   return code3 === 67 || code3 === 99 ? 99 : code3 === 76 || code3 === 108 ? 108 : code3 === 82 || code3 === 114 ? 114 : 0;
 }
 
-// node_modules/mdast-util-phrasing/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-phrasing/lib/index.js
 var phrasing = (
   /** @type {(node?: unknown) => node is Exclude<PhrasingContent, Html>} */
   convert([
@@ -9921,7 +9921,7 @@ var phrasing = (
   ])
 );
 
-// node_modules/mdast-util-to-markdown/lib/handle/blockquote.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/blockquote.js
 function blockquote(node2, _, state, info2) {
   const exit3 = state.enter("blockquote");
   const tracker = state.createTracker(info2);
@@ -9938,7 +9938,7 @@ function map(line, _, blank) {
   return ">" + (blank ? "" : " ") + line;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/pattern-in-scope.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/pattern-in-scope.js
 function patternInScope(stack, pattern) {
   return listInScope(stack, pattern.inConstruct, true) && !listInScope(stack, pattern.notInConstruct, false);
 }
@@ -9958,7 +9958,7 @@ function listInScope(stack, list3, none) {
   return false;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/break.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/break.js
 function hardBreak(_, _1, state, info2) {
   let index2 = -1;
   while (++index2 < state.unsafe.length) {
@@ -9970,7 +9970,7 @@ function hardBreak(_, _1, state, info2) {
   return "\\\n";
 }
 
-// node_modules/longest-streak/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/longest-streak/index.js
 function longestStreak(value, substring) {
   const source = String(value);
   let index2 = source.indexOf(substring);
@@ -9994,7 +9994,7 @@ function longestStreak(value, substring) {
   return max;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/format-code-as-indented.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/format-code-as-indented.js
 function formatCodeAsIndented(node2, state) {
   return Boolean(
     state.options.fences === false && node2.value && // If there’s no info…
@@ -10004,7 +10004,7 @@ function formatCodeAsIndented(node2, state) {
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-fence.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-fence.js
 function checkFence(state) {
   const marker = state.options.fence || "`";
   if (marker !== "`" && marker !== "~") {
@@ -10015,7 +10015,7 @@ function checkFence(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/code.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/code.js
 function code(node2, _, state, info2) {
   const marker = checkFence(state);
   const raw = node2.value || "";
@@ -10067,7 +10067,7 @@ function map2(line, _, blank) {
   return (blank ? "" : "    ") + line;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-quote.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-quote.js
 function checkQuote(state) {
   const marker = state.options.quote || '"';
   if (marker !== '"' && marker !== "'") {
@@ -10078,7 +10078,7 @@ function checkQuote(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/definition.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/definition.js
 function definition2(node2, _, state, info2) {
   const quote = checkQuote(state);
   const suffix = quote === '"' ? "Quote" : "Apostrophe";
@@ -10134,7 +10134,7 @@ function definition2(node2, _, state, info2) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-emphasis.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-emphasis.js
 function checkEmphasis(state) {
   const marker = state.options.emphasis || "*";
   if (marker !== "*" && marker !== "_") {
@@ -10145,7 +10145,7 @@ function checkEmphasis(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/character.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/character.js
 function firstCharacter(value) {
   const code3 = value.codePointAt(0);
   return code3 === void 0 ? "" : String.fromCodePoint(code3);
@@ -10155,12 +10155,12 @@ function lastCharacter(value) {
   return code3 !== void 0 && code3 > 65535 ? value.slice(-2) : value.slice(-1);
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/encode-character-reference.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/encode-character-reference.js
 function encodeCharacterReference(code3) {
   return "&#x" + code3.toString(16).toUpperCase() + ";";
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/encode-info.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/encode-info.js
 function encodeInfo(outside, inside, marker) {
   const outsideKind = classifyCharacter(outside);
   const insideKind = classifyCharacter(inside);
@@ -10202,7 +10202,7 @@ function encodeInfo(outside, inside, marker) {
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/html-kind.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/html-kind.js
 function htmlKind(value) {
   if (value.charCodeAt(0) !== 60) return;
   const next = value.charCodeAt(1);
@@ -10229,7 +10229,7 @@ function htmlKind(value) {
   return htmlBlockNames.includes(name) ? 6 : 7;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/container-phrasing.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/container-phrasing.js
 var builtins = /* @__PURE__ */ new Map([
   ["*", false],
   ["_", true]
@@ -10602,7 +10602,7 @@ function serialize2(items, before, after) {
   return result;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/emphasis.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/emphasis.js
 emphasis.attention = attention2;
 emphasis.peek = peek;
 function emphasis(node2, _, state, info2) {
@@ -10624,7 +10624,7 @@ function peek(_, _1, state) {
   return state.options.emphasis || "*";
 }
 
-// node_modules/unist-util-visit/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/unist-util-visit/lib/index.js
 function visit(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, maybeReverse) {
   let check3;
   let visitors;
@@ -10659,7 +10659,7 @@ function wrap2(visitor) {
   }
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/format-heading-as-setext.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/format-heading-as-setext.js
 function formatHeadingAsSetext(node2, state) {
   let literalWithBreak = false;
   visit(node2, function(node3) {
@@ -10673,7 +10673,7 @@ function formatHeadingAsSetext(node2, state) {
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/heading.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/heading.js
 function heading(node2, _, state, info2) {
   const rank = Math.max(Math.min(6, node2.depth || 1), 1);
   const tracker = state.createTracker(info2);
@@ -10716,7 +10716,7 @@ function heading(node2, _, state, info2) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/html.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/html.js
 html.peek = htmlPeek;
 function html(node2) {
   return node2.value || "";
@@ -10725,7 +10725,7 @@ function htmlPeek() {
   return "<";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/image.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/image.js
 image.peek = imagePeek;
 function image(node2, _, state, info2) {
   const quote = checkQuote(state);
@@ -10782,7 +10782,7 @@ function imagePeek() {
   return "!";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/image-reference.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/image-reference.js
 imageReference.peek = imageReferencePeek;
 function imageReference(node2, _, state, info2) {
   const type = node2.referenceType;
@@ -10823,7 +10823,7 @@ function imageReferencePeek() {
   return "!";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/inline-code.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/inline-code.js
 inlineCode.peek = inlineCodePeek;
 function inlineCode(node2, _, state) {
   let value = node2.value || "";
@@ -10854,7 +10854,7 @@ function inlineCodePeek() {
   return "`";
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/format-link-as-autolink.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/format-link-as-autolink.js
 function formatLinkAsAutolink(node2, state) {
   const raw = toString(node2);
   return Boolean(
@@ -10869,7 +10869,7 @@ function formatLinkAsAutolink(node2, state) {
   );
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/link.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/link.js
 link2.peek = linkPeek;
 function link2(node2, _, state, info2) {
   const quote = checkQuote(state);
@@ -10958,7 +10958,7 @@ function linkPeek(node2, _, state) {
   return formatLinkAsAutolink(node2, state) ? "<" : "[";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/link-reference.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/link-reference.js
 linkReference.peek = linkReferencePeek;
 function linkReference(node2, _, state, info2) {
   const type = node2.referenceType;
@@ -10999,7 +10999,7 @@ function linkReferencePeek() {
   return "[";
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-bullet.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-bullet.js
 function checkBullet(state) {
   const marker = state.options.bullet || "*";
   if (marker !== "*" && marker !== "+" && marker !== "-") {
@@ -11010,7 +11010,7 @@ function checkBullet(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-bullet-other.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-bullet-other.js
 function checkBulletOther(state) {
   const bullet = checkBullet(state);
   const bulletOther = state.options.bulletOther;
@@ -11030,7 +11030,7 @@ function checkBulletOther(state) {
   return bulletOther;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-bullet-ordered.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-bullet-ordered.js
 function checkBulletOrdered(state) {
   const marker = state.options.bulletOrdered || ".";
   if (marker !== "." && marker !== ")") {
@@ -11041,7 +11041,7 @@ function checkBulletOrdered(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-rule.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-rule.js
 function checkRule(state) {
   const marker = state.options.rule || "*";
   if (marker !== "*" && marker !== "-" && marker !== "_") {
@@ -11052,7 +11052,7 @@ function checkRule(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/list.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/list.js
 function list2(node2, parent, state, info2) {
   const exit3 = state.enter("list");
   const bulletCurrent = state.bulletCurrent;
@@ -11092,7 +11092,7 @@ function list2(node2, parent, state, info2) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-list-item-indent.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-list-item-indent.js
 function checkListItemIndent(state) {
   const style = state.options.listItemIndent || "one";
   if (style !== "tab" && style !== "one" && style !== "mixed") {
@@ -11103,7 +11103,7 @@ function checkListItemIndent(state) {
   return style;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/list-item.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/list-item.js
 function listItem(node2, parent, state, info2) {
   const listItemIndent = checkListItemIndent(state);
   let bullet = state.bulletCurrent || checkBullet(state);
@@ -11132,7 +11132,7 @@ function listItem(node2, parent, state, info2) {
   }
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/paragraph.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/paragraph.js
 function paragraph(node2, _, state, info2) {
   const exit3 = state.enter("paragraph");
   const subexit = state.enter("phrasing");
@@ -11142,7 +11142,7 @@ function paragraph(node2, _, state, info2) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/root.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/root.js
 function root(node2, _, state, info2) {
   const hasPhrasing = node2.children.some(function(d) {
     return phrasing(d);
@@ -11154,7 +11154,7 @@ function root(node2, _, state, info2) {
   return value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-strong.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-strong.js
 function checkStrong(state) {
   const marker = state.options.strong || "*";
   if (marker !== "*" && marker !== "_") {
@@ -11165,7 +11165,7 @@ function checkStrong(state) {
   return marker;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/strong.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/strong.js
 strong.attention = attention3;
 strong.peek = peek2;
 function strong(node2, _, state, info2) {
@@ -11187,7 +11187,7 @@ function peek2(_, _1, state) {
   return state.options.strong || "*";
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/text.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/text.js
 function text4(node2, parent, state, info2) {
   const siblings = parent ? parent.children : [];
   const index2 = state.indexStack[state.indexStack.length - 1];
@@ -11198,7 +11198,7 @@ function text4(node2, parent, state, info2) {
   });
 }
 
-// node_modules/mdast-util-to-markdown/lib/util/check-rule-repetition.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/util/check-rule-repetition.js
 function checkRuleRepetition(state) {
   const repetition = state.options.ruleRepetition || 3;
   if (repetition < 3) {
@@ -11209,13 +11209,13 @@ function checkRuleRepetition(state) {
   return repetition;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/thematic-break.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/thematic-break.js
 function thematicBreak2(_, _1, state) {
   const value = (checkRule(state) + (state.options.ruleSpaces ? " " : "")).repeat(checkRuleRepetition(state));
   return state.options.ruleSpaces ? value.slice(0, -1) : value;
 }
 
-// node_modules/mdast-util-to-markdown/lib/handle/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-to-markdown/lib/handle/index.js
 var handle = {
   blockquote,
   break: hardBreak,
@@ -11239,7 +11239,7 @@ var handle = {
   thematicBreak: thematicBreak2
 };
 
-// node_modules/mdast-util-gfm-table/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-gfm-table/lib/index.js
 function gfmTableFromMarkdown() {
   return {
     enter: {
@@ -11435,7 +11435,7 @@ function formatHeadingAsSetext2(node2, state) {
   );
 }
 
-// node_modules/mdast-util-gfm-task-list-item/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-gfm-task-list-item/lib/index.js
 function gfmTaskListItemFromMarkdown() {
   return {
     exit: {
@@ -11525,7 +11525,7 @@ function taskListItemParagraph(node2) {
   }
 }
 
-// node_modules/mdast-util-gfm/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/mdast-util-gfm/lib/index.js
 function gfmFromMarkdown() {
   return [
     gfmAutolinkLiteralFromMarkdown(),
@@ -11547,7 +11547,7 @@ function gfmToMarkdown(options) {
   };
 }
 
-// node_modules/micromark-extension-gfm-autolink-literal/lib/syntax.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-autolink-literal/lib/syntax.js
 var wwwPrefix = {
   tokenize: tokenizeWwwPrefix,
   partial: true
@@ -11889,7 +11889,7 @@ function previousUnbalanced(events) {
   return result;
 }
 
-// node_modules/micromark-extension-gfm-footnote/lib/syntax.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-footnote/lib/syntax.js
 var indent = {
   tokenize: tokenizeIndent2,
   partial: true
@@ -12164,7 +12164,7 @@ function tokenizeIndent2(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-extension-gfm-strikethrough/lib/syntax.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-strikethrough/lib/syntax.js
 function gfmStrikethrough(options) {
   const options_ = options || {};
   let single = options_.singleTilde;
@@ -12258,7 +12258,7 @@ function gfmStrikethrough(options) {
   }
 }
 
-// node_modules/micromark-extension-gfm-table/lib/edit-map.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-table/lib/edit-map.js
 var EditMap2 = class {
   /**
    * Create a new edit map.
@@ -12344,7 +12344,7 @@ function addImplementation2(editMap, at, remove, add) {
   editMap.index.set(at, change);
 }
 
-// node_modules/micromark-extension-gfm-table/lib/infer.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-table/lib/infer.js
 function gfmTableAlign(events, index2) {
   let inDelimiterRow = false;
   const align = [];
@@ -12371,7 +12371,7 @@ function gfmTableAlign(events, index2) {
   return align;
 }
 
-// node_modules/micromark-extension-gfm-table/lib/syntax.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-table/lib/syntax.js
 function gfmTable() {
   return {
     flow: {
@@ -12762,7 +12762,7 @@ function getPoint(events, index2) {
   return event[1][side];
 }
 
-// node_modules/micromark-extension-gfm-task-list-item/lib/syntax.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm-task-list-item/lib/syntax.js
 var tasklistCheck = {
   name: "tasklistCheck",
   tokenize: tokenizeTasklistCheck
@@ -12836,7 +12836,7 @@ function spaceThenNonSpace(effects, ok3, nok) {
   }
 }
 
-// node_modules/micromark-extension-gfm/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/micromark-extension-gfm/index.js
 function gfm(options) {
   return combineExtensions([
     gfmAutolinkLiteral(),
@@ -12847,7 +12847,7 @@ function gfm(options) {
   ]);
 }
 
-// node_modules/remark-gfm/lib/index.js
+// ../../../../../../../../Users/lizhiwei/localProj/momofish-android-workflow/plugins/decision-canvas/node_modules/remark-gfm/lib/index.js
 var emptyOptions2 = {};
 function remarkGfm(options) {
   const self = (
@@ -12940,7 +12940,7 @@ function validateProposal(content3) {
   check(typeof content3 === "string" && content3.length <= 1e5, "invalid-proposal", "\u63D0\u6848\u5185\u5BB9\u65E0\u6548\u6216\u8FC7\u957F");
   const lines = content3.replaceAll("\r\n", "\n").trim().split("\n");
   check(/^# Agent Note: \S/.test(lines[0]) && lines[1] === "" && lines[2] === "Status: proposed", "invalid-proposal", "\u63D0\u6848\u5FC5\u987B\u4EE5 Agent Note \u6807\u9898\u3001\u7A7A\u884C\u3001Status: proposed \u5F00\u5934");
-  const doc = parseDocument({ path: ".agents/notes/proposed/feature/2000-01-01-draft.md", content: content3 });
+  const doc = parseDocument({ path: "docs/notes/proposed/feature/2000-01-01-draft.md", content: content3 });
   check(doc.headings.filter((h) => h.depth === 2)[0]?.title === "Problem", "invalid-proposal", "\u9996\u8282\u5FC5\u987B\u662F Problem");
   for (const heading2 of ["Problem", "Proposal", "Alternatives considered", "Acceptance criteria", "Risks"]) check(doc.sections[heading2]?.trim(), "invalid-proposal", `\u63D0\u6848\u7F3A\u5C11\u975E\u7A7A\u7AE0\u8282\uFF1A${heading2}`);
   check(lines.filter((line) => line.startsWith("Status:")).length === 1, "invalid-proposal", "\u63D0\u6848\u53EA\u80FD\u5305\u542B\u4E00\u4E2A Status \u72B6\u6001\u884C");
@@ -13357,7 +13357,7 @@ var AnalysisRuns = class {
   }
   async saveProposal(workspaceId, input, index2) {
     const write = async (entry) => {
-      const path2 = proposalPath(input.category, input.slug).replace(/^\.agents\/notes\//, `${index2.workflow.notesDir}/`);
+      const path2 = proposalPath(input.category, input.slug, void 0, index2.workflow.notesDir);
       let content3 = validateProposal(input.content), record2;
       if (input.runId) {
         record2 = await this.read(entry, input.runId);

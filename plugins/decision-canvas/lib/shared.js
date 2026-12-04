@@ -42,10 +42,10 @@ export function jsonResponse(value, status = 200) {
 }
 
 /** 仅用于文件命名，不把模型生成的路径交给文件系统。 */
-export function proposalPath(category, slug, date = new Date()) {
+export function proposalPath(category, slug, date = new Date(), notesDir = 'docs/notes') {
   check(CATEGORIES.includes(category), 'invalid-category', '请选择有效的决策分类');
   const safe = text(slug, '文件主题', 100).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0,70);
   check(safe.length > 0, 'invalid-input', '文件主题需要包含文字或数字');
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
-  return `.agents/notes/proposed/${category}/${day}-${safe}.md`;
+  return `${relativePath(notesDir)}/proposed/${category}/${day}-${safe}.md`;
 }

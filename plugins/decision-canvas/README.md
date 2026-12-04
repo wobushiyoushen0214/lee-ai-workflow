@@ -74,7 +74,7 @@ printf '%s' '{"query":"缓存策略","scope":"workspace"}' | node cli.js invoke 
 
 | 文件 | 内容 |
 | --- | --- |
-| 项目配置指定的 Note 目录，默认 `.agents/notes/` | 决策正文，仍由 Markdown/Git 管理 |
+| 项目配置指定的 Note 目录，默认 `docs/notes/` | 决策正文，仍由 Markdown/Git 管理 |
 | `.agents/canvas/decisions.json` | 布局、人工关系、隐藏引用与改名映射，兼容原画布 schemaVersion 1 |
 | `.agents/canvas/runs/<id>.json` | Agent 分析问题、来源片段与 SHA、输出及状态，标记 `engine: agent-conversation` |
 

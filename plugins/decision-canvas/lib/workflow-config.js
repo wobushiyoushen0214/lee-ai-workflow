@@ -2,7 +2,7 @@ import { posix } from 'node:path';
 import { check, relativePath } from './shared.js';
 
 export const DEFAULT_WORKFLOW = {
-  notesDir: '.agents/notes', evidenceDir: 'docs/ux-evidence', releasesDir: 'docs/releases',
+  notesDir: 'docs/notes', evidenceDir: 'docs/ux-evidence', releasesDir: 'docs/releases',
   evidenceReadmes: ['README.md', 'report.md'],
 };
 
