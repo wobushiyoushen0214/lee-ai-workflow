@@ -228,6 +228,28 @@ class UpdateWorkflowTest(unittest.TestCase):
                 installer.apply(changes)
         self.assertEqual(self.tree(), before)
 
+    def test_v17_update_distributes_arch_guard_and_downgrade_cleans_unmodified_scripts(self):
+        v16 = self.source("v16", "1.6.0")
+        v17 = self.source("v17", "1.7.0")
+        _, changes = installer.plan(self.target, v16)
+        installer.apply(changes)
+        self.assertFalse((self.target / "scripts/check-arch.py").exists())
+        # 项目自有 arch.config.json 不属于受管理文件，升级与回退均应保留。
+        self.write(self.target, "arch.config.json", b'{"version": 1}\n')
+
+        _, up = installer.plan_update(self.target, v17)
+        installer.apply(up)
+        self.assertTrue((self.target / "scripts/check-arch.py").is_file())
+        self.assertTrue((self.target / "scripts/test_check_arch.py").is_file())
+        self.assertTrue((self.target / "templates/arch-guard.json").is_file())
+        self.assertEqual((self.target / "arch.config.json").read_bytes(), b'{"version": 1}\n')
+
+        _, down = installer.plan_update(self.target, v16)
+        installer.apply(down)
+        self.assertFalse((self.target / "scripts/check-arch.py").exists())
+        self.assertFalse((self.target / "scripts/test_check_arch.py").exists())
+        self.assertEqual((self.target / "arch.config.json").read_bytes(), b'{"version": 1}\n')
+
     def test_migration_rewrites_only_local_markdown_links(self):
         text = ('old prose .agents/notes/a.md\n'
                 '[note](../.agents/notes/a.md#why)\n'

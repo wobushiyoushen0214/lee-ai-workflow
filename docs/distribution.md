@@ -8,7 +8,7 @@
 
 克隆上游后执行 `python3 scripts/lee-workflow.py install /path/to/project` 查看计划，加 `--apply` 才写入。已有项目业务文件和 AGENTS 原文保留；遇到同名不同内容先整批拒绝，核对差异后再接入。
 
-接入的范围是含留痕规则的手册、此文、适配表、配置、模板、检查器及回归和来源参考。不分发独立留痕 Skill，不复制上游的维护 Note、运行证据、根 README、Git 仓库或业务代码，不执行构建或发布。
+接入的范围是含留痕规则的手册、此文、适配表、配置、模板（含可选架构门禁模板 `templates/arch-guard.json`）、流程与架构检查器及回归和来源参考。不分发独立留痕 Skill，不自动写入项目专属 `arch.config.json`，不复制上游的维护 Note、运行证据、根 README、Git 仓库或业务代码，不执行构建或发布。
 
 填写 [项目适配表](workflow.md) 和 `workflow.config.json`，记录本项目真实命令、设计源、必要特殊要求与发布边界。默认决策、证据和发布记录均在 docs；留痕纪律见[手册 §5.1](ai-workflow.md#51-方案记录规则)。配置接受 `README.md` 或 `report.md` 证据入口；其他名称可设置 `evidence_readmes`。
 
@@ -28,7 +28,7 @@ python3 scripts/lee-workflow.py update --apply
 | 通用手册、模板、脚本及来源参考 | 基线未变时更新；上游移除且本地未改的受管理文件一并移除，包含已退役的旧留痕 Skill；定制冲突整批拒绝 |
 | AGENTS | 只替换受管理块，块外字节保留；旧 `momofish-workflow` 标记沿用以兼容已接入项目 |
 | `docs/workflow.md`、`workflow.config.json` | 项目适配文件，保留现有内容；新模板字段在升级后按实际需求合并 |
-| 业务文件、Note、证据、发布记录 | 不接管、不复制上游维护记录 |
+| `arch.config.json`、业务文件、Note、证据、发布记录 | 不接管、不覆盖，不复制上游维护记录 |
 | 本地定制的通用文件 | 上游未变时保留；双方同时变化则整批拒绝，先核对合并 |
 
 需要选择版本或使用已经下载的上游：

@@ -2,7 +2,7 @@
 
 一套按风险选择流程、按验收问题选择验证的 AI 开发工作流。包含执行手册、AGENTS 入口、项目内决策留痕、模板、配置、自检和 install/update。源自 momofish-android，保留[原版参考](reference/README.md)。
 
-当前版本 **1.6.0**。上游：[wobushiyoushen0214/lee-ai-workflow](https://github.com/wobushiyoushen0214/lee-ai-workflow)。留痕规则已并入工作流手册，无独立 Skill 依赖；记录统一到 docs，决定与验证结论只写一份。前一版减少重复截图、验证和文档的六项理由见[决策记录](docs/notes/implemented/process/2026-11-23-risk-based-workflow.md)。
+当前版本 **1.7.0**。上游：[wobushiyoushen0214/lee-ai-workflow](https://github.com/wobushiyoushen0214/lee-ai-workflow)。留痕规则已并入工作流手册，无独立 Skill 依赖；记录统一到 docs，决定与验证结论只写一份。v1.7.0 新增技术栈无关的架构边界与代码熵增守门器（`scripts/check-arch.py`）、高风险变更的全量非设备回归与独立只读审查触发线，以及入口文档反漂移与周期性除草规则（详见[决策记录](docs/notes/implemented/process/2026-12-23-arch-guard-and-high-risk-review.md)）。前一版减少重复截图、验证和文档的六项理由见[历史决策记录](docs/notes/implemented/process/2026-11-23-risk-based-workflow.md)。
 
 ## 把仓库地址交给 AI
 
@@ -31,6 +31,7 @@ AI 首次安装且用户尚未选择可选组件时，先按[安装选择](templ
 
 ```bash
 python3 scripts/check-workflow.py --strict --commits 0
+python3 scripts/check-arch.py --strict
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 

@@ -9,11 +9,13 @@
 | 设计源与版本 | 待填写；无界面项目写不适用 |
 | 静态检查命令与前置 | 待填写 |
 | 纯 UI 微调的检查与最终画面核对 | 待填写；同批修改完成后一次核对，截图按手册 §8.4 触发 |
-| 单元/数据/契约/端到端测试命令 | 待填写；写清如何只跑受影响用例 |
+| 单元/数据/契约/端到端测试命令 | 待填写；写清如何只跑受影响用例，以及高风险/发版前的全量非设备测试命令 |
+| 架构与熵增门禁 | 可选：将 [模板](../templates/arch-guard.json) 复制为根目录 `arch.config.json` 后执行 `python3 scripts/check-arch.py --strict`；未配置时自动跳过 |
+| 高风险与发版回归 | 命中手册 §8.5（数据/schema 迁移、安全/网络配置、跨 3+ 模块重构、发版前）时跑全量非设备单测并做独立只读审查 |
 | 真实设备/环境与隔离方式 | 待填写；测试不读取正式用户数据 |
 | 证据复用与强制重验条件 | 默认按手册 §8.4；仅补本项目特殊要求，不默认扩大回归 |
-| 上游升级 | `python3 scripts/lee-workflow.py update --apply`；保留本适配表和项目配置，冲突先核对 |
-| 版本/构建/发布命令 | 待填写；试用不发布时写不适用 |
+| 上游升级 | `python3 scripts/lee-workflow.py update --apply`；保留本适配表、项目配置与 `arch.config.json`，冲突先核对 |
+| 版本/构建/发布命令 | 待填写；试用不发布时写不适用（线上版本以 `git tag` 与发布记录目录为单一事实来源，不在本表手工维护逐版流水账） |
 | 发布渠道、产物核对与回滚 | 待填写 |
 | CI/提交策略 | 待填写；默认不自动提交、推送、发布 |
 | 项目约定和规则冲突的取舍 | 待填写；用户当前要求及已有授权优先 |
@@ -36,7 +38,7 @@
 
 ## 自检与发布记录
 
-`python3 scripts/check-workflow.py --strict --commits 0` 检查全量结构及本地链接。`--commits 0` 明确不读 Git；有历史且需要检查时用 `--commits 20`。脚本只读，不运行项目构建、设备操作、网络请求或发布。
+`python3 scripts/check-workflow.py --strict --commits 0` 检查全量结构及本地链接（建议保持零 WARN 常态）。`--commits 0` 明确不读 Git；有历史且需要检查时用 `--commits 20`。项目在根目录配置 `arch.config.json` 后，可并行执行 `python3 scripts/check-arch.py --strict` 守住层间边界、跨模块耦合、超长文件与 lint ignore 棘轮（可用 `--dump-baseline` 初始化基线）。两项脚本均只读，不运行项目构建、设备操作、网络请求或发布。
 
 空项目允许没有发布记录。开始写版本记录后，默认每版用 `<版本>.md`、`<版本>-build.txt`、`<版本>-package.json`、`<版本>-online.json`。package 是本地产物核对，online 是发布后核对；它们可适用于安装包、网站部署或其他产物，字段见 [发布模板](../templates/release.md)。仅本地试用不造发布记录。不同项目可修改 `release_required` / `release_optional`。
 

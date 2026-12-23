@@ -6,6 +6,7 @@
 
 - [AGENTS-entry.txt](AGENTS-entry.txt)
 - [acceptance.txt](acceptance.txt)
+- [arch-guard.json](arch-guard.json)：通用架构边界与代码熵增门禁配置示例（复制为项目根 `arch.config.json` 后启用）
 - [blocked.txt](blocked.txt)
 - [commit-message.txt](commit-message.txt)
 - [delivery.txt](delivery.txt)

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source_root": "src",
+  "language": "ts",
+  "package_name": "",
+  "path_aliases": {
+    "@/": ""
+  },
+  "max_file_lines": 1000,
+  "size_excluded_files": [],
+  "hard_forbidden_layers": {
+    "core": ["data", "features", "app"],
+    "design": ["data", "features", "app"],
+    "data": ["design", "features", "app"]
+  },
+  "ratchet_layer_edges": [
+    {
+      "name": "app->features",
+      "from_layer": "app",
+      "to_layers": ["features"],
+      "baseline": []
+    }
+  ],
+  "cross_module": {
+    "root_layer": "features",
+    "baseline": []
+  },
+  "oversized_files": [],
+  "ignore_baseline": {}
+}

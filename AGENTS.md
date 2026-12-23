@@ -18,7 +18,8 @@
 - 单处文字记录：重要决定与验证结论写在同一条 Note，docs 证据目录保存原始产物，README/report 只作索引并链接 Note；无重要决定时只写必要的精简证据或回复，不补 Note。记录受检范围、环境与复跑命令；失败保留并标不计通过，临时状态恢复后补受影响核对。
 - 保护用户和其他任务的未提交改动；只提交本任务文件，提交、推送和发布按用户授权执行。
 - 交付写：改动 / 实际验证方式、覆盖与证据 / 未验证 / 必要未决事项 / 提交或发布状态；信息可合并表达。V 编号只作方式标签，不要求最高编号。
-- 基础自检：`python3 scripts/check-workflow.py --commits 0`；检查历史提交时使用 `--commits 20`；`--strict` 将 WARN 视为失败。
+- 基础自检：`python3 scripts/check-workflow.py --strict --commits 0`（保持零 WARN 硬门槛；查历史提交用 `--commits 20`）；若项目已配置 `arch.config.json`，改动源码边界/文件结构或 lint ignore 时同时跑 `python3 scripts/check-arch.py --strict`。
+- 高风险与发版回归：涉及数据库 schema/数据迁移、安全/鉴权/网络放宽配置、跨 3+ 模块架构重构或发版前，运行项目适配表指定的全量非设备自动化测试，并另开干净上下文执行一次只读对抗审查（见手册 §8.5）。
 - 修改自检或安装脚本后跑：`python3 -m unittest discover -s scripts -p 'test_*.py' -v`。
 - 不安装、加载或执行 Trellis skill、`.trellis` 工作流、ccpanes skill 或 slash command（browse-sessions、dispatch-todos、fork-session、launch-task、parallel-run、plantocodex、spec、workspace、workspace-migrate）。
 - 单 Agent 为默认；多 Agent 章节供明确授权的协作使用，不自动启动子 Agent。

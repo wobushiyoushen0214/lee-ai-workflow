@@ -20,10 +20,12 @@ PACKAGE = "workflow-package.json"
 PROJECT_FILES = {"docs/workflow.md", "workflow.config.json"}
 FIXED_FILES = [
     "docs/ai-workflow.md", "docs/distribution.md", "docs/workflow.md", "workflow.config.json", PACKAGE,
-    "scripts/check-workflow.py", "scripts/test_check_workflow.py",
+    "scripts/check-workflow.py", "scripts/check-arch.py",
+    "scripts/test_check_workflow.py", "scripts/test_check_arch.py",
     "scripts/test_portable_workflow.py", "scripts/test_update_workflow.py",
     "scripts/install-workflow.py", "scripts/lee-workflow.py",
 ]
+ARCH_FILES = {"scripts/check-arch.py", "scripts/test_check_arch.py"}
 DIRECTORIES = ["templates", "reference"]
 # 仅用于识别旧安装基线并安全退役，不再分发。
 RETIRED_DIRECTORIES = [".agents/skills/write-notes-like-deepseek"]
@@ -34,11 +36,14 @@ def files(source=None):
     source = Path(source or ROOT).resolve()
     package = json.loads((source / PACKAGE).read_text(encoding="utf-8"))
     version = re.match(r"^(\d+)\.(\d+)\.(\d+)", package.get("version", ""))
+    parsed_version = tuple(map(int, version.groups())) if version else None
     directories = DIRECTORIES
     # 显式回退旧包时按旧包完整分发，避免旧入口指向缺失技能。
-    if version and tuple(map(int, version.groups())) < (1, 6, 0):
+    if parsed_version and parsed_version < (1, 6, 0):
         directories = DIRECTORIES + RETIRED_DIRECTORIES
     for name in FIXED_FILES:
+        if parsed_version and parsed_version < (1, 7, 0) and name in ARCH_FILES:
+            continue
         yield source / name
     for directory in directories:
         for path in sorted((source / directory).rglob("*")):
