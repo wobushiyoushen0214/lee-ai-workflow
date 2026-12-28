@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import shutil
 import sys
@@ -74,6 +75,28 @@ class PortableWorkflowTest(unittest.TestCase):
         self.assertTrue((self.target / "reference/pstack-LICENSE.txt").is_file())
         agents = (self.target / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("skills/lee-mode/SKILL.md", agents)
+
+    def test_every_routed_playbook_exists_and_is_indexed(self):
+        mode = (ROOT / "skills/lee-mode/SKILL.md").read_text(encoding="utf-8")
+        files = {path.name for path in (ROOT / "skills/lee-mode/playbooks").glob("*.md")}
+        self.assertEqual(files, {
+            "bug-fix.md", "feature.md", "visual-parity.md", "refactoring.md", "perf.md",
+            "hotfix.md", "investigation.md", "multi-agent.md", "release.md",
+        })
+        referenced = set(re.findall(r"playbooks/([a-z0-9-]+\.md)", mode))
+        self.assertEqual(referenced, files)
+        index = (ROOT / "docs/ai-workflow.md").read_text(encoding="utf-8")
+        for name in files:
+            self.assertIn("playbooks/" + name, index)
+            self.assertTrue((ROOT / "skills/lee-mode/playbooks" / name).read_text(encoding="utf-8").startswith("# "))
+
+    def test_principles_are_indexed_and_exist(self):
+        mode = (ROOT / "skills/lee-mode/SKILL.md").read_text(encoding="utf-8")
+        directories = sorted(path.name for path in (ROOT / "skills").glob("principle-*"))
+        self.assertEqual(len(directories), 12)
+        for name in directories:
+            self.assertIn("../" + name + "/SKILL.md", mode)
+            self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())
 
     def test_existing_agents_bytes_are_preserved_and_repeat_is_noop(self):
         original = "# 用户约定\n\n保留这条规则，末尾原本无换行"

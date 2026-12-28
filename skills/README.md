@@ -2,8 +2,8 @@
 
 lee-ai-workflow v2 的按需技能库，采用 Agent Skills 目录格式（`<name>/SKILL.md`，YAML frontmatter + Markdown 正文）。
 
-- `lee-mode/`：入口技能；`playbooks/` 放任务步骤，v2.0（M1）含 `bug-fix`、`feature`、`release`。
-- `principle-*/`：执行原则，只在本次引用时读取对应文件。
+- `lee-mode/`：入口技能；`playbooks/` 放任务步骤，v2.1（M2）含 9 个：`bug-fix`、`feature`、`visual-parity`、`refactoring`、`perf`、`hotfix`、`investigation`、`multi-agent`、`release`。
+- `principle-*/`：12 条执行原则，只在本次引用时读取对应文件。
 
 ## 与宿主的关系
 

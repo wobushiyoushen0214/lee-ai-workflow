@@ -2,7 +2,7 @@
 
 一套按风险选择流程、按验收问题选择验证的 AI 开发工作流。包含薄常驻 AGENTS 入口、按需技能库（`skills/`）、工作流索引、项目内决策留痕、模板、配置、自检和 install/update。源自 momofish-android，保留[原版参考](reference/README.md)。
 
-当前版本 **2.0.0**。上游：[wobushiyoushen0214/lee-ai-workflow](https://github.com/wobushiyoushen0214/lee-ai-workflow)。v2.0.0 把常驻手册改为「薄常驻内核 + 按需技能库」：`AGENTS.md` 受管块只留硬底线，执行步骤放进 `skills/`（`lee-mode` 入口、`bug-fix` / `feature` / `release` 三个 playbook、10 条改写自 pstack MIT 的原则），[工作流索引](docs/ai-workflow.md) 保留 v1 章节对照与通用验证、记录、交付规则；记录格式、Note 生命周期与 install/update 机制不变。设计取舍见 [v2 决策记录](docs/notes/implemented/process/2026-12-28-v2-pstack-skill-architecture.md)；v1.7.0 的架构门禁与高风险审查见[决策记录](docs/notes/implemented/process/2026-12-23-arch-guard-and-high-risk-review.md)。
+当前版本 **2.1.0**。上游：[wobushiyoushen0214/lee-ai-workflow](https://github.com/wobushiyoushen0214/lee-ai-workflow)。v2 把常驻手册改为「薄常驻内核 + 按需技能库」：`AGENTS.md` 受管块只留硬底线，执行步骤放进 `skills/`。v2.0（M1）建立 `lee-mode` 入口与 `bug-fix` / `feature` / `release` 三个 playbook、10 条原则；v2.1（M2）补齐 `visual-parity` / `refactoring` / `perf` / `hotfix` / `investigation` / `multi-agent` 六个 playbook 与 2 条原则，并新增 [harness 适配](docs/harness/README.md) 与 [v1→v2 升级说明](docs/migration-v1-v2.md)。[工作流索引](docs/ai-workflow.md) 保留 v1 章节对照与通用验证、记录、交付规则；记录格式、Note 生命周期与 install/update 机制不变。设计取舍见 [M1 决策记录](docs/notes/implemented/process/2026-12-28-v2-pstack-skill-architecture.md) 与 [M2 决策记录](docs/notes/implemented/process/2026-12-28-v2-m2-playbooks-and-harness.md)。
 
 ## 把仓库地址交给 AI
 
@@ -21,7 +21,7 @@ AI 首次安装且用户尚未选择可选组件时，先按[安装选择](templ
 ## 先看什么
 
 1. [工作流索引](docs/ai-workflow.md)：两层结构、冲突裁决、任务路由、询问边界、验证与记录规则、v1 章节对照。
-2. [入口技能](skills/lee-mode/SKILL.md) 与 [技能库说明](skills/README.md)：playbook、原则与来源许可。
+2. [入口技能](skills/lee-mode/SKILL.md) 与 [技能库说明](skills/README.md)：9 个 playbook、12 条原则与来源许可；宿主差异见 [harness 适配](docs/harness/README.md)。
 3. [项目适配表](docs/workflow.md)：填写技术栈、真实命令、测试范围、环境和发布边界。
 4. [AI 入口](AGENTS.md)、[模板](templates/README.md)、[留痕规则](docs/ai-workflow.md#记录与交付)。
 5. [来源与原版](reference/README.md)：完整历史工作流和 Android 辅助工具原文。

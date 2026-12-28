@@ -50,7 +50,7 @@ v2.0.0 把 v1.7.0 的 859 行常驻手册改为「薄常驻内核 + 按需技能
 - `docs/workflow.md`、`workflow.config.json` 与项目 Note、证据、发布记录原样保留；建议在 `workflow.config.json` 的 `link_globs` 加入 `skills/**/*.md`，让技能内链接也进入自检。
 - `scripts/check-workflow.py` 增加 `check_skills`：存在 `skills/` 时校验每个 `skills/<name>/SKILL.md` 的 frontmatter（`name` 与目录一致、`description` 非空、正文非空）与 `lee-mode/playbooks/*.md` 非空；没有 `skills/` 的旧布局直接跳过。
 - 回退到 v1.x 源目录时，未本地修改的 `skills/` 文件随基线移除，入口块恢复旧版；本地修改过的受管文件仍整批拒绝并列出冲突。
-- Note 生命周期、证据入口、发布记录与提交检查的断言不变，已接入项目无需迁移记录。
+- Note 生命周期、证据入口、发布记录与提交检查的断言不变，已接入项目无需迁移记录。逐步操作与 v1 做法落点见 [从 v1.x 升级到 v2](migration-v1-v2.md)，宿主入口配置见 [harness 适配](harness/README.md)。
 
 ### 将旧记录统一到 docs
 

@@ -29,10 +29,15 @@ pstack 来源的默认做法与本流程冲突时，一律按下列取值执行�
 |---|---|
 | 可复现的行为缺陷，沿既有契约修复 | [bug-fix](playbooks/bug-fix.md) |
 | 新能力、产品规则、架构、契约、依赖或策略调整；任何需要留痕的重要决定 | [feature](playbooks/feature.md) |
+| 纯 UI 微调、视觉复刻与布局/样式对齐（无行为变化） | [visual-parity](playbooks/visual-parity.md) |
+| 行为不变的结构整理、去重、分层与存量债务收敛 | [refactoring](playbooks/refactoring.md) |
+| 性能、内存、启动、并发等可量化优化 | [perf](playbooks/perf.md) |
+| 线上紧急缺陷 | [hotfix](playbooks/hotfix.md) |
+| 只读调研、根因未明的排查、证据或文档核对 | [investigation](playbooks/investigation.md) |
+| 明确授权后的多 Agent 协作与并行 | [multi-agent](playbooks/multi-agent.md) |
 | 构建、发布、发布后核对、回滚准备（需明确授权） | [release](playbooks/release.md) |
-| 纯 UI 微调、只读调研、文档、重构、性能、多 Agent 协作 | 暂无独立 playbook：继续按 `AGENTS.md` 受管块与 [工作流索引](../../docs/ai-workflow.md) 的通用规则执行，并在交付中说明 |
 
-这是 v2.0（M1）的 playbook 集合；M2 补齐其余路由后扩展本表。
+文档与纯格式修改按 `AGENTS.md` 受管块与 [工作流索引](../../docs/ai-workflow.md) 的通用规则执行，无需独立 playbook。这是 v2.1（M2）的完整路由集合；宿主差异见 [harness 适配](../../docs/harness/README.md)。
 
 ## 原则（按需读取）
 
@@ -48,6 +53,8 @@ pstack 来源的默认做法与本流程冲突时，一律按下列取值执行�
 - [test-behavior-not-implementation](../principle-test-behavior-not-implementation/SKILL.md)：断言可观察行为。
 - [model-the-domain](../principle-model-the-domain/SKILL.md)：先把领域形状放进类型、状态机或表。
 - [boundary-discipline](../principle-boundary-discipline/SKILL.md)：边界处守卫，内部信任类型。
+- [explain-the-number](../principle-explain-the-number/SKILL.md)：先弄清一个数字由什么限制，再相信、汇报或依据它。
+- [outcome-oriented-execution](../principle-outcome-oriented-execution/SKILL.md)：重构与迁移向目标形态收敛，不留过渡兼容层。
 
 ## 交付回复
 

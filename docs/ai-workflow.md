@@ -1,6 +1,6 @@
 # lee-ai-workflow v2 · 工作流索引
 
-> **版本**：v2.0.0（2026-12-28）
+> **版本**：v2.1.0（2026-12-28）
 > **定位**：从「一本 859 行的常驻手册」改为「薄常驻内核 + 按需技能库」。硬底线在项目 `AGENTS.md` 受管块；执行步骤在 `skills/`；本文件是索引、冲突裁决与 v1 章节对照。
 > **记录格式不变**：`docs/notes/`、`docs/ux-evidence/`、`docs/releases/` 的目录、状态行与 `scripts/check-workflow.py` 断言与 v1.7.0 完全一致，已接入项目升级无需迁移记录。v1.7.0 完整手册原文可在本仓库 Git 历史（`v1.7.0` 标签）查阅。
 
@@ -16,7 +16,7 @@
 | 模板 | [templates/README.md](../templates/README.md) | 写 Note、证据、发布记录、回复时 |
 | 自检与门禁 | `scripts/check-workflow.py`、`scripts/check-arch.py` | 收尾与发版前 |
 
-宿主支持斜杠命令时（如 Claude Code、Cursor）可直接用 `/lee-mode`；不支持时由 AI 直接读取 `skills/lee-mode/SKILL.md`。
+宿主支持斜杠命令时（如 Claude Code、Cursor）可直接用 `/lee-mode`；不支持时由 AI 直接读取 `skills/lee-mode/SKILL.md`。宿主差异与入口配置见 [harness 适配](harness/README.md)，v1 项目升级步骤见 [从 v1.x 升级到 v2](migration-v1-v2.md)。
 
 ## 优先顺序与冲突裁决
 
@@ -38,16 +38,22 @@ pstack 来源的做法与本流程冲突时，v2 一律采用右列：
 
 ## 任务路由
 
-| 任务 | playbook（v2.0 / M1） |
+| 任务 | playbook（v2.1 / M2） |
 |---|---|
 | 可复现行为缺陷 | [bug-fix.md](../skills/lee-mode/playbooks/bug-fix.md) |
 | 新能力、规则/契约/架构调整、重要决定 | [feature.md](../skills/lee-mode/playbooks/feature.md) |
+| 纯 UI 微调、视觉复刻与布局/样式对齐 | [visual-parity.md](../skills/lee-mode/playbooks/visual-parity.md) |
+| 行为不变的结构整理、去重、分层与债务收敛 | [refactoring.md](../skills/lee-mode/playbooks/refactoring.md) |
+| 性能、内存、启动、并发等可量化优化 | [perf.md](../skills/lee-mode/playbooks/perf.md) |
+| 线上紧急缺陷 | [hotfix.md](../skills/lee-mode/playbooks/hotfix.md) |
+| 只读调研、根因未明排查、证据/文档核对 | [investigation.md](../skills/lee-mode/playbooks/investigation.md) |
+| 明确授权后的多 Agent 协作与并行 | [multi-agent.md](../skills/lee-mode/playbooks/multi-agent.md) |
 | 构建、发布、发布后核对、回滚 | [release.md](../skills/lee-mode/playbooks/release.md) |
-| 其它（纯 UI 微调、只读调研、文档、重构、性能、多 Agent） | 暂按本文件下方通用规则与受管块执行；M2 补齐独立 playbook |
+| 文档与纯格式修改 | 无需独立 playbook：按受管块与本文件通用规则执行 |
 
 ## 原则
 
-精选 10 条与 lee-ai-workflow 兼容或加强的原则，清单与适用时机见 [lee-mode · 原则](../skills/lee-mode/SKILL.md#原则按需读取)。引用原则时写明它改变了哪个具体选择。
+精选 12 条与 lee-ai-workflow 兼容或加强的原则（M1 的 10 条 + M2 新增 explain-the-number、outcome-oriented-execution），清单与适用时机见 [lee-mode · 原则](../skills/lee-mode/SKILL.md#原则按需读取)。引用原则时写明它改变了哪个具体选择。
 
 ## 询问边界
 
@@ -124,7 +130,7 @@ V0 未验证；V1 静态校验通过；V2 自动化断言通过；V3 画面/日�
 | §7 G4 静态校验、§8 G5 验证 | 各 playbook 的校验与验证步骤；[验证矩阵](#验证矩阵)与[停止、复用与重验](#停止复用与重验)保留在本文件 |
 | §9 G6/G7 证据与归档 | [feature.md](../skills/lee-mode/playbooks/feature.md) 第 6 步、[bug-fix.md](../skills/lee-mode/playbooks/bug-fix.md) 第 7 步、本文件[记录与交付](#记录与交付) |
 | §10 G8 提交、§11 G9 发布 | [release.md](../skills/lee-mode/playbooks/release.md)；提交规范见 `AGENTS.md` 与 [commit-message.txt](../templates/commit-message.txt) |
-| §12 异常路径、§13 多 Agent | 暂按本文件与 `AGENTS.md` 规则执行；M2 迁入独立 playbook |
+| §12 异常路径、§13 多 Agent | [hotfix.md](../skills/lee-mode/playbooks/hotfix.md)、[multi-agent.md](../skills/lee-mode/playbooks/multi-agent.md)（授权后）；复盘模板 [postmortem.md](../templates/postmortem.md) |
 | §14 自动化与强制、§15 度量与审计、§16 维护 | 保留：`scripts/check-workflow.py`（新增 `check_skills`）、`scripts/check-arch.py`；审计与除草节奏沿用 v1.7 |
 | §17 模板库 | [templates/README.md](../templates/README.md) 原样保留 |
 | §18 硬规则、§19 DoD、§20 速查 | `AGENTS.md` 受管块 + 各 playbook 收尾步骤 |
@@ -134,7 +140,8 @@ V0 未验证；V1 静态校验通过；V2 自动化断言通过；V3 画面/日�
 - 结构自检：`python3 scripts/check-workflow.py --strict --commits 0`（现在同时校验 `skills/*/SKILL.md` 的 frontmatter 与 `skills/**/*.md` 的链接）。
 - 架构门禁：`python3 scripts/check-arch.py --strict`（项目根目录有 `arch.config.json` 时）。
 - 脚本回归：`python3 -m unittest discover -s scripts -p 'test_*.py' -v`。
-- 安装与升级见 [distribution.md](distribution.md)：`python3 scripts/lee-workflow.py install|update <project> [--apply]`。
+- 安装与升级见 [distribution.md](distribution.md)：`python3 scripts/lee-workflow.py install|update <project> [--apply]`；升级步骤见 [从 v1.x 升级到 v2](migration-v1-v2.md)。
+- 宿主适配见 [harness/README.md](harness/README.md)。
 
 ## 变更记录
 
@@ -143,4 +150,5 @@ V0 未验证；V1 静态校验通过；V2 自动化断言通过；V3 画面/日�
 | v1.5.0 | 2026-11-26 | 新增可选决策画布与仓库 marketplace |
 | v1.6.0 | 2026-12-04 | 留痕规则并入手册，移除独立 Skill；默认记录统一到 docs |
 | v1.7.0 | 2026-12-23 | 新增 `check-arch.py` 与配置模板；明确高风险全量回归与独立只读审查触发线；补反漂移与周期性除草 |
-| v2.0.0 | 2026-12-28 | 改为「薄常驻内核 + 按需技能库」：新增 `skills/`（`lee-mode`、3 个 playbook、10 条原则，改写自 pstack MIT）；本手册改为索引与 v1 章节对照；`check-workflow` 增加 `check_skills`；分发纳入 `skills/`；记录格式与安装/升级机制保持不变 |
+| v2.0.0 | 2026-12-28 | M1：改为「薄常驻内核 + 按需技能库」；新增 `skills/`（`lee-mode`、bug-fix/feature/release 3 个 playbook、10 条原则，改写自 pstack MIT）；本手册改为索引与 v1 章节对照；`check-workflow` 增加 `check_skills`；分发纳入 `skills/`；记录格式与安装/升级机制保持不变 |
+| v2.1.0 | 2026-12-28 | M2：补齐 6 个 playbook（visual-parity、refactoring、perf、hotfix、investigation、multi-agent）与 2 条原则（explain-the-number、outcome-oriented-execution）；新增 `docs/harness/README.md` 与 `docs/migration-v1-v2.md`；安装器与 `check_skills` 行为不变 |

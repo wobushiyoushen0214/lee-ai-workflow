@@ -19,7 +19,8 @@ STATE = ".agents/workflow/installation.json"
 PACKAGE = "workflow-package.json"
 PROJECT_FILES = {"docs/workflow.md", "workflow.config.json"}
 FIXED_FILES = [
-    "docs/ai-workflow.md", "docs/distribution.md", "docs/workflow.md", "workflow.config.json", PACKAGE,
+    "docs/ai-workflow.md", "docs/distribution.md", "docs/harness/README.md", "docs/migration-v1-v2.md",
+    "docs/workflow.md", "workflow.config.json", PACKAGE,
     "scripts/check-workflow.py", "scripts/check-arch.py",
     "scripts/test_check_workflow.py", "scripts/test_check_arch.py",
     "scripts/test_portable_workflow.py", "scripts/test_update_workflow.py",
