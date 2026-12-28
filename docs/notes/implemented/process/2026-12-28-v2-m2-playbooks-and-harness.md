@@ -40,6 +40,7 @@ v2.0.0（M1）只落了 `bug-fix`、`feature`、`release` 三个 playbook，其�
   - v1.7.0 源目录安装 → 当前工作树 `update --apply`：处理 41 项，68 个受管文件，版本 2.1.0；`skills/lee-mode/playbooks/` 含 9 个 playbook，`docs/harness/README.md` 与 `docs/migration-v1-v2.md` 均就位；`check-workflow --root <临时项目> --strict --commits 0` → `FAIL 0 · WARN 0`，AGENTS 块外内容与项目适配文件保留。
   - M1 态源目录（`git archive db30b4d`）安装 → 当前工作树 `update --apply`：处理 18 项，同样 68 个受管文件、版本 2.1.0，严格自检通过。
 - **本决策记录首跑失败（已修复，不计通过）**：记录初稿中链接写成 `../../../docs/migration-v1-v2.md` 导致 `check-workflow --strict` 报 1 处断链，改为 `../../../migration-v1-v2.md` 后复跑 `FAIL 0 · WARN 0`。
+- **真实项目升级发现（已修正文档，V2）**：在 v1.7.0 的两个业务项目（`momofish-flutter`、`wisdomcity-app`）上用项目内的旧版 `scripts/lee-workflow.py update` 预览时只列出 16 个旧文件，未包含 `skills/` 与两份新文档（旧安装器的受管清单没有新路径）。改用 v2 源目录的安装器 `python3 <v2>/scripts/lee-workflow.py update <project> --source <v2> --apply` 后正确预览并应用 41 项，两个项目升级后 `check-workflow --strict` 结果：`momofish-flutter` `FAIL 0 · WARN 0`；`wisdomcity-app` 仅剩升级前既有的 `docs/BUILD.md` 2 处 APK 断链，与升级无关。已把「v1.x 须用 v2 安装器或执行两次 update」写入 `docs/migration-v1-v2.md` 与 `docs/distribution.md`。
 - **未验证**：未在各宿主实际注册并触发 `/lee-mode`；未在真实已接入项目执行 `update --apply`；如需真实业务项目升级，按 [migration-v1-v2.md](../../../migration-v1-v2.md) 先预览再执行。
 
 ## Consequences

@@ -4,11 +4,13 @@
 
 ## 步骤
 
-1. 在项目根目录预览升级（不写文件）：
+1. **用 v2 源的安装器预览升级（不写文件）**：
    ```bash
-   python3 scripts/lee-workflow.py update
+   python3 /path/to/lee-ai-workflow-v2/scripts/lee-workflow.py update /path/to/project
    ```
-   升级到尚未进入默认分支的 v2 时可指定来源：`python3 scripts/lee-workflow.py update --ref <分支或标签>`，或离线源目录 `--source /path/to/lee-ai-workflow`。确认计划后再加 `--apply`。
+   确认计划后再加 `--apply`。也可以加 `--source /path/to/lee-ai-workflow-v2` 离线执行，或用 `--ref <分支或标签>` 从远端获取 v2。
+
+   > v1.x 项目内置的旧版 `scripts/lee-workflow.py` 只认识旧的受管文件清单，不认识 `skills/`、`docs/harness/README.md` 与 `docs/migration-v1-v2.md`，在项目内直接运行它只会升级旧文件。若已经这样执行过，再运行一次 `python3 scripts/lee-workflow.py update --apply`（此时已是新版安装器）即可补齐新增文件，然后按下一步核对。
 2. 核对结果：`AGENTS.md` 受管块替换为薄常驻内核且块外字节保留；`docs/ai-workflow.md` 变为索引；新增 `skills/`（`lee-mode`、playbook、原则）；`docs/workflow.md`、`workflow.config.json`、`docs/notes`、`docs/ux-evidence`、`docs/releases` 未被改动。
 3. 若项目自定义过 `workflow.config.json` 的 `link_globs`，加入 `skills/**/*.md` 让技能内链接进入自检。
 4. 运行 `python3 scripts/check-workflow.py --strict --commits 0`；项目有 `arch.config.json` 时再运行 `python3 scripts/check-arch.py --strict`。

@@ -45,6 +45,7 @@ python3 scripts/lee-workflow.py update --source /path/to/lee-ai-workflow --apply
 
 v2.0.0 把 v1.7.0 的 859 行常驻手册改为「薄常驻内核 + 按需技能库」，对已接入项目升级时：
 
+- 升级须用 v2 源目录的安装器（`python3 <v2>/scripts/lee-workflow.py update <project> --apply`），或在项目内执行过一次旧版 update 后再执行一次（第二次已是新版安装器）：v1.x 内置的旧安装器受管清单不含 `skills/` 与新增文档，单独运行只会升级旧文件。
 - `docs/ai-workflow.md` 被替换为工作流索引（含 v1 章节对照与通用验证、记录、交付规则）；`AGENTS.md` 受管块由基线比对后替换为新的薄常驻块，块外字节保留。
 - `skills/` 作为新增受管理目录分发（`lee-mode` 入口、`playbooks/`、`principle-*/`）并写入安装基线；`reference/pstack-LICENSE.txt` 随 `reference/` 分发。
 - `docs/workflow.md`、`workflow.config.json` 与项目 Note、证据、发布记录原样保留；建议在 `workflow.config.json` 的 `link_globs` 加入 `skills/**/*.md`，让技能内链接也进入自检。
