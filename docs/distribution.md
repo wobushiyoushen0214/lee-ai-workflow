@@ -8,9 +8,9 @@
 
 克隆上游后执行 `python3 scripts/lee-workflow.py install /path/to/project` 查看计划，加 `--apply` 才写入。已有项目业务文件和 AGENTS 原文保留；遇到同名不同内容先整批拒绝，核对差异后再接入。
 
-接入的范围是含留痕规则的手册、此文、适配表、配置、模板（含可选架构门禁模板 `templates/arch-guard.json`）、流程与架构检查器及回归和来源参考。不分发独立留痕 Skill，不自动写入项目专属 `arch.config.json`，不复制上游的维护 Note、运行证据、根 README、Git 仓库或业务代码，不执行构建或发布。
+接入的范围是工作流索引（`docs/ai-workflow.md`）、按需技能库（`skills/`：`lee-mode` 入口、playbook 与原则）、此文、适配表、配置、模板（含可选架构门禁模板 `templates/arch-guard.json`）、流程与架构检查器及回归和来源参考。不分发独立留痕 Skill，不自动写入项目专属 `arch.config.json`，不复制上游的维护 Note、运行证据、根 README、Git 仓库或业务代码，不执行构建或发布。
 
-填写 [项目适配表](workflow.md) 和 `workflow.config.json`，记录本项目真实命令、设计源、必要特殊要求与发布边界。默认决策、证据和发布记录均在 docs；留痕纪律见[手册 §5.1](ai-workflow.md#51-方案记录规则)。配置接受 `README.md` 或 `report.md` 证据入口；其他名称可设置 `evidence_readmes`。
+填写 [项目适配表](workflow.md) 和 `workflow.config.json`，记录本项目真实命令、设计源、必要特殊要求与发布边界。默认决策、证据和发布记录均在 docs；留痕纪律见[工作流索引](ai-workflow.md#记录与交付)。配置接受 `README.md` 或 `report.md` 证据入口；其他名称可设置 `evidence_readmes`。
 
 ## update
 
@@ -25,7 +25,7 @@ python3 scripts/lee-workflow.py update --apply
 
 | 内容 | 升级处理 |
 |---|---|
-| 通用手册、模板、脚本及来源参考 | 基线未变时更新；上游移除且本地未改的受管理文件一并移除，包含已退役的旧留痕 Skill；定制冲突整批拒绝 |
+| 通用索引、技能库、模板、脚本及来源参考 | 基线未变时更新；上游移除且本地未改的受管理文件一并移除，包含已退役的旧留痕 Skill；定制冲突整批拒绝 |
 | AGENTS | 只替换受管理块，块外字节保留；旧 `momofish-workflow` 标记沿用以兼容已接入项目 |
 | `docs/workflow.md`、`workflow.config.json` | 项目适配文件，保留现有内容；新模板字段在升级后按实际需求合并 |
 | `arch.config.json`、业务文件、Note、证据、发布记录 | 不接管、不覆盖，不复制上游维护记录 |
@@ -40,6 +40,17 @@ python3 scripts/lee-workflow.py update --source /path/to/lee-ai-workflow --apply
 ```
 
 `--ref` 只指定本次获取的版本，之后省略时继续使用主分支。可用 `--repo owner/repo` 指定本次 GitHub 来源；离线 `--source` 不与 `--repo/--ref` 混用。指定旧版本相当于回退流程，同样保留项目适配并执行冲突检查。
+
+### 从 v1.x 升级到 v2
+
+v2.0.0 把 v1.7.0 的 859 行常驻手册改为「薄常驻内核 + 按需技能库」，对已接入项目升级时：
+
+- `docs/ai-workflow.md` 被替换为工作流索引（含 v1 章节对照与通用验证、记录、交付规则）；`AGENTS.md` 受管块由基线比对后替换为新的薄常驻块，块外字节保留。
+- `skills/` 作为新增受管理目录分发（`lee-mode` 入口、`playbooks/`、`principle-*/`）并写入安装基线；`reference/pstack-LICENSE.txt` 随 `reference/` 分发。
+- `docs/workflow.md`、`workflow.config.json` 与项目 Note、证据、发布记录原样保留；建议在 `workflow.config.json` 的 `link_globs` 加入 `skills/**/*.md`，让技能内链接也进入自检。
+- `scripts/check-workflow.py` 增加 `check_skills`：存在 `skills/` 时校验每个 `skills/<name>/SKILL.md` 的 frontmatter（`name` 与目录一致、`description` 非空、正文非空）与 `lee-mode/playbooks/*.md` 非空；没有 `skills/` 的旧布局直接跳过。
+- 回退到 v1.x 源目录时，未本地修改的 `skills/` 文件随基线移除，入口块恢复旧版；本地修改过的受管文件仍整批拒绝并列出冲突。
+- Note 生命周期、证据入口、发布记录与提交检查的断言不变，已接入项目无需迁移记录。
 
 ### 将旧记录统一到 docs
 
@@ -90,7 +101,7 @@ Agent 读取项目实际根目录，调用 `decision_canvas` 工具登记工作�
 
 画布按 `workflow.config.json` 读取 `notes_dir`、`evidence_dir`、`evidence_readmes`、`releases_dir`。默认决策为 `docs/notes/`，旧项目的显式配置继续有效；证据支持 README.md 和 report.md。正文只保留在原 Markdown 文件中；画布元数据在 `.agents/canvas/`，它是工具状态，不是第二份决策记录。
 
-重要决定仍按执行手册 §5 先写 proposed，完成后转 implemented，否决写 rejected。画布保存 proposed 不表示批准实施，不能自动把历史记录判为过时、已取代或已验证。没有安装画布时直接使用原有文件检索与工作流。
+重要决定仍按 [工作流索引](ai-workflow.md#记录与交付) 先写 proposed，完成后转 implemented，否决写 rejected。画布保存 proposed 不表示批准实施，不能自动把历史记录判为过时、已取代或已验证。没有安装画布时直接使用原有文件检索与工作流。
 
 ### 一次安装，多项目使用
 

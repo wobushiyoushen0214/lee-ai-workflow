@@ -12,7 +12,8 @@
   ],
   "link_globs": [
     "templates/**/*.md",
-    "docs/**/*.md"
+    "docs/**/*.md",
+    "skills/**/*.md"
   ],
   "notes_dir": "docs/notes",
   "release_optional": [],

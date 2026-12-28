@@ -26,7 +26,7 @@ FIXED_FILES = [
     "scripts/install-workflow.py", "scripts/lee-workflow.py",
 ]
 ARCH_FILES = {"scripts/check-arch.py", "scripts/test_check_arch.py"}
-DIRECTORIES = ["templates", "reference"]
+DIRECTORIES = ["templates", "reference", "skills"]
 # 仅用于识别旧安装基线并安全退役，不再分发。
 RETIRED_DIRECTORIES = [".agents/skills/write-notes-like-deepseek"]
 HASH = re.compile(r"^[0-9a-f]{64}$")

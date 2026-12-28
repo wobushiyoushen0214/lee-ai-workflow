@@ -192,6 +192,36 @@ class WorkflowChecksTest(unittest.TestCase):
             code = workflow.main()
         return code, commits, output.getvalue()
 
+    def skill(self, name, frontmatter="name: NAME\ndescription: 测试技能", body="# 标题\n正文\n"):
+        if frontmatter is None:
+            text = body
+        else:
+            text = "---\n" + frontmatter.replace("NAME", name) + "\n---\n\n" + body
+        return self.write(f"skills/{name}/SKILL.md", text)
+
+    def test_valid_skills_pass(self):
+        self.skill("lee-mode")
+        self.skill("principle-demo")
+        workflow.check_skills()
+        self.assertEqual(workflow.results, [])
+
+    def test_skill_name_must_match_directory(self):
+        self.skill("lee-mode", frontmatter="name: wrong\ndescription: 测试技能")
+        workflow.check_skills()
+        self.assertTrue(any("name" in message for message in self.messages("FAIL")))
+
+    def test_skill_requires_frontmatter_and_description(self):
+        self.skill("lee-mode", frontmatter=None)
+        self.skill("principle-demo", frontmatter="name: principle-demo")
+        workflow.check_skills()
+        messages = self.messages("FAIL")
+        self.assertTrue(any("frontmatter" in message for message in messages))
+        self.assertTrue(any("description" in message for message in messages))
+
+    def test_skill_check_is_skipped_without_skills_directory(self):
+        workflow.check_skills()
+        self.assertEqual(workflow.results, [])
+
     def test_documented_commits_option(self):
         code, commits, _ = self.call_main(["--commits", "3"])
         self.assertEqual(code, 0)

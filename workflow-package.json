@@ -1,6 +1,7 @@
 {
   "name": "lee-ai-workflow",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "repository": "https://github.com/wobushiyoushen0214/lee-ai-workflow",
-  "branch": "main"
+  "branch": "main",
+  "description": "薄常驻内核 + 按需技能库（skills/）的 AI 开发工作流：按风险选流程，按验收问题选验证。"
 }

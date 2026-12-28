@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -249,6 +250,40 @@ class UpdateWorkflowTest(unittest.TestCase):
         self.assertFalse((self.target / "scripts/check-arch.py").exists())
         self.assertFalse((self.target / "scripts/test_check_arch.py").exists())
         self.assertEqual((self.target / "arch.config.json").read_bytes(), b'{"version": 1}\n')
+
+    def strip_skills(self, source):
+        shutil.rmtree(source / "skills")
+        return source
+
+    def test_v2_update_adds_skills_and_keeps_records(self):
+        old = self.strip_skills(self.source("v17", "1.7.0"))
+        new = self.source("v20", "2.0.0")
+        _, changes = installer.plan(self.target, old)
+        installer.apply(changes)
+        self.assertFalse((self.target / "skills").exists())
+        self.write(self.target, "docs/workflow.md", b"project commands")
+        self.write(self.target, "docs/notes/implemented/process/2026-12-24-local.md", b"local note")
+        _, up = installer.plan_update(self.target, new)
+        installer.apply(up)
+        self.assertTrue((self.target / "skills/lee-mode/SKILL.md").is_file())
+        self.assertTrue((self.target / "skills/lee-mode/playbooks/bug-fix.md").is_file())
+        self.assertIn("skills/lee-mode/SKILL.md", installer.installed(self.target)["files"])
+        agents = (self.target / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("skills/lee-mode/SKILL.md", agents)
+        self.assertEqual((self.target / "docs/workflow.md").read_bytes(), b"project commands")
+        self.assertEqual((self.target / "docs/notes/implemented/process/2026-12-24-local.md").read_bytes(), b"local note")
+        self.assertEqual(installer.installed(self.target)["version"], "2.0.0")
+
+    def test_downgrade_to_v17_removes_unmodified_skills(self):
+        old = self.strip_skills(self.source("v17", "1.7.0"))
+        new = self.source("v20", "2.0.0")
+        _, changes = installer.plan(self.target, new)
+        installer.apply(changes)
+        _, down = installer.plan_update(self.target, old)
+        installer.apply(down)
+        self.assertFalse((self.target / "skills").exists())
+        self.assertNotIn("skills/lee-mode/SKILL.md", installer.installed(self.target)["files"])
+        self.assertEqual(installer.installed(self.target)["version"], "1.7.0")
 
     def test_migration_rewrites_only_local_markdown_links(self):
         text = ('old prose .agents/notes/a.md\n'

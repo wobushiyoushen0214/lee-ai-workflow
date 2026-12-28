@@ -65,6 +65,16 @@ class PortableWorkflowTest(unittest.TestCase):
         self.assertFalse((self.target / ".agents/notes").exists())
         self.assertFalse((self.target / ".agents/skills/write-notes-like-deepseek").exists())
 
+    def test_skills_are_distributed_and_recorded(self):
+        self.install()
+        state = json.loads((self.target / self.installer.STATE).read_text())
+        self.assertIn("skills/lee-mode/SKILL.md", state["files"])
+        self.assertTrue((self.target / "skills/lee-mode/playbooks/feature.md").is_file())
+        self.assertTrue((self.target / "skills/principle-prove-it-works/SKILL.md").is_file())
+        self.assertTrue((self.target / "reference/pstack-LICENSE.txt").is_file())
+        agents = (self.target / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("skills/lee-mode/SKILL.md", agents)
+
     def test_existing_agents_bytes_are_preserved_and_repeat_is_noop(self):
         original = "# 用户约定\n\n保留这条规则，末尾原本无换行"
         path = self.target / "AGENTS.md"

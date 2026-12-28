@@ -27,7 +27,7 @@ LINK_DOCS = [ROOT / "docs" / "ai-workflow.md", ROOT / "docs" / "workflow.md", RO
 ALLOW_NO_RELEASES = True
 RELEASE_REQUIRED = {"md", "build", "package", "online"}
 RELEASE_OPTIONAL = set()
-DEFAULT_CONFIG = {'version': 1, 'notes_dir': 'docs/notes', 'evidence_dir': 'docs/ux-evidence', 'evidence_readmes': ['README.md', 'report.md'], 'releases_dir': 'docs/releases', 'allow_no_releases': True, 'release_required': ['md', 'build', 'package', 'online'], 'release_optional': [], 'link_docs': ['AGENTS.md', 'docs/ai-workflow.md', 'docs/workflow.md'], 'link_globs': ['templates/**/*.md', 'docs/**/*.md']}
+DEFAULT_CONFIG = {'version': 1, 'notes_dir': 'docs/notes', 'evidence_dir': 'docs/ux-evidence', 'evidence_readmes': ['README.md', 'report.md'], 'releases_dir': 'docs/releases', 'allow_no_releases': True, 'release_required': ['md', 'build', 'package', 'online'], 'release_optional': [], 'link_docs': ['AGENTS.md', 'docs/ai-workflow.md', 'docs/workflow.md'], 'link_globs': ['templates/**/*.md', 'docs/**/*.md', 'skills/**/*.md']}
 
 
 def configure(root, config_path=None):
@@ -354,6 +354,44 @@ def check_links():
                 add("FAIL", doc, f"断链：{target}")
 
 
+def check_skills():
+    """校验 skills/<name>/SKILL.md 的 frontmatter 与基本结构；没有 skills/ 的旧布局跳过。"""
+    skills_dir = ROOT / "skills"
+    if not skills_dir.is_dir():
+        return
+    entries = sorted(skills_dir.glob("*/SKILL.md"))
+    if not entries:
+        add("WARN", skills_dir, "skills/ 存在但没有 <name>/SKILL.md")
+        return
+    for path in entries:
+        folder = path.parent.name
+        lines = read(path).splitlines()
+        if not lines or lines[0].strip() != "---":
+            add("FAIL", path, "SKILL.md 缺少 YAML frontmatter（首行必须是 ---）")
+            continue
+        try:
+            end = lines.index("---", 1)
+        except ValueError:
+            add("FAIL", path, "SKILL.md frontmatter 未闭合")
+            continue
+        meta = {}
+        for line in lines[1:end]:
+            m = re.match(r"^([a-z0-9-]+):\s*(.*)$", line)
+            if m:
+                meta[m.group(1)] = m.group(2).strip()
+        if meta.get("name") != folder:
+            add("FAIL", path, f"SKILL.md name 必须与目录名一致：{folder}")
+        if not meta.get("description"):
+            add("FAIL", path, "SKILL.md 缺少 description")
+        if not "\n".join(lines[end + 1:]).strip():
+            add("FAIL", path, "SKILL.md 缺少正文")
+    playbooks = skills_dir / "lee-mode" / "playbooks"
+    if playbooks.is_dir():
+        for path in sorted(playbooks.glob("*.md")):
+            if not read(path).strip():
+                add("FAIL", path, "playbook 为空")
+
+
 def main():
     parser = argparse.ArgumentParser(description="工作流自检（只读）")
     parser.add_argument("--strict", action="store_true", help="WARN 也视为失败")
@@ -374,6 +412,7 @@ def main():
     check_releases()
     check_commits(args.commits)
     check_links()
+    check_skills()
 
     order = {"FAIL": 0, "WARN": 1}
     results.sort(key=lambda r: (order[r[0]], r[1], r[2]))
